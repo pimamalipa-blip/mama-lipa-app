@@ -144,8 +144,8 @@ try{
 const auth=await Pi.authenticate(['username','payments'],function(p){});
 status.innerText="Mbote "+auth.user.username+"! Ouverture du Wallet...";
 await Pi.createPayment({amount:parseFloat(montant),memo:"Mama Lipa - "+serviceChoisi+" - "+numero,metadata:{service:serviceChoisi,numero:numero}},{
-onReadyForServerApproval:function(paymentId){status.innerText="En attente... ID: "+paymentId;},
-onReadyForServerCompletion:function(paymentId,txid){status.innerText="Paiement réussi! Merci! Tx: "+txid;alert("Paiement Mama Lipa réussi!");},
+onReadyForServerApproval:function(paymentId){status.innerText="En attente... ID: "+paymentId;fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId})});},
+onReadyForServerCompletion:function(paymentId,txid){status.innerText="Paiement réussi! Merci! Tx: "+txid;fetch('/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId,txid})});alert("Paiement Mama Lipa réussi!");},
 onCancel:function(paymentId){status.innerText="Paiement annulé";},
 onError:function(error,payment){status.innerText="Erreur: "+error;alert("Erreur: "+JSON.stringify(error));}
 });
