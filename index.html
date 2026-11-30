@@ -83,8 +83,53 @@ function ecouter(){
   speechSynthesis.speak(u);
 }
 function arreter(){ speechSynthesis.cancel(); }
-
+const forfaits = {
+Vodacom: [
+{nom:"Nuit 1 Go - 0.50$", prix:0.5},
+{nom:"Nuit 5 Go - 1$", prix:1},
+{nom:"24h 1.5 Go - 1$", prix:1},
+{nom:"48h 1 Go - 1$", prix:1},
+{nom:"48h 2 Go - 1.20$", prix:1.2},
+{nom:"72h 60 Mo - 0.15$", prix:0.15}
+],
+Airtel: [
+{nom:"5 Go (72h) - 2$", prix:2},
+{nom:"4 Go (48h) - 1.50$", prix:1.5},
+{nom:"3 Go (48h) - 1.20$", prix:1.2},
+{nom:"2.5 Go (24h) - 1$", prix:1},
+{nom:"1 Go (Jour) - 0.50$", prix:0.5},
+{nom:"120 Mo (3jrs) - 0.20$", prix:0.2},
+{nom:"200 Mo (3jrs) - 0.30$", prix:0.3},
+{nom:"350 Mo (3jrs) - 0.50$", prix:0.5}
+],
+Orange: [
+{nom:"1 Go 1J - 0.50$", prix:0.5},
+{nom:"2.5 Go 48H - 1.20$", prix:1.2},
+{nom:"180 Mo 3J - 0.30$", prix:0.3},
+{nom:"2.2 Go 24H - 1$", prix:1},
+{nom:"18 Go 30J - 10$", prix:10}
+],
+Africell: [500, 1000, 2000, 5000, 10000]
+};
 function choisir(btn, service){
+serviceChoisi = service;
+document.querySelectorAll('.service button').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('status').innerText = 'Service : ' + service;
+let html = '<p><b>Choisis un forfait :</b></p>';
+forfaits[service].forEach(f => {
+let nom = f.nom || f;
+let prix = f.prix || f;
+html += '<button onclick="setMontant('+prix+')" style="margin:3px;padding:8px;border-radius:10px;border:1px solid #ddd;background:#fff;cursor:pointer">'+nom+'</button>';
+});
+});
+document.getElementById('forfaits').innerHTML = html;
+}
+
+function setMontant(v){
+document.getElementById('montant').value = v;
+}
+}
   serviceChoisi = service;
   document.querySelectorAll('.service button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
