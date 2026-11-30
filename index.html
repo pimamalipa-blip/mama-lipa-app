@@ -10,15 +10,16 @@ body{font-family:Arial,sans-serif;background:#f8f8f8;margin:0;padding:20px;text-
 h1{color:#7a00ff;font-size:32px;margin-bottom:5px}
 h1 span{color:#ff9900}
 p{color:#666;font-size:14px}
-.card{background:white;border-radius:20px;padding:20px;max-width:400px;margin:auto;box-shadow:0 4px 15px rgba(0,0,0,0.1);overflow:hidden}
+.card{background:white;border-radius:20px;padding:20px;max-width:400px;margin:auto;box-shadow:0 4px 15px rgba(0,0,0,0.1);overflow:hidden;margin-bottom:15px}
 .service{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:15px 0}
 .service button{background:#f1f1f1;border:2px solid #eee;border-radius:20px;padding:8px 12px;cursor:pointer;font-size:14px}
 .service button.active{background:#7a00ff;color:white;border-color:#7a00ff}
 label{display:block;text-align:left;font-weight:bold;margin:15px 0 5px;font-size:14px}
-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box}
 .payer{background:#7a00ff;color:white;border:none;width:100%;padding:15px;border-radius:12px;font-size:17px;font-weight:bold;margin-top:20px;cursor:pointer}
-.payer:disabled{background:#ccc}
 #status{margin-top:15px;font-weight:bold;color:#333;min-height:20px}
+.lia-btn{background:#ff9900;color:white;border:none;padding:10px 15px;border-radius:20px;font-size:14px;font-weight:bold;cursor:pointer;margin:5px}
+.lia-btn2{background:#f1f1f1;border:1px solid #ddd;padding:10px 15px;border-radius:20px;font-size:14px;cursor:pointer;margin:5px}
 </style>
 </head>
 <body>
@@ -29,7 +30,6 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size
 <div class="card">
 <h2 style="margin:0">Recharge rapide</h2>
 <p style="margin:5px 0">Choisissez votre service</p>
-
 <div class="service">
 <button onclick="choisir(this,'Vodacom')">🔴 Vodacom</button>
 <button onclick="choisir(this,'Orange')">🟠 Orange</button>
@@ -37,15 +37,27 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size
 <button onclick="choisir(this,'Canal+')">🔵 Canal+</button>
 <button onclick="choisir(this,'StarTimes')">🟡 StarTimes</button>
 </div>
-
 <label>Montant (en Pi)</label>
 <input type="number" id="montant" placeholder="Ex: 1.5" min="0.1" step="0.1">
-
 <label>Numéro à recharger</label>
 <input type="tel" id="numero" placeholder="Ex: 0812345678">
-
 <button class="payer" onclick="payer()">Payer avec Pi 💜</button>
 <div id="status"></div>
+</div>
+
+<div class="card">
+<h3 style="margin:0">👩🏾‍💻 Lia, ton assistante</h3>
+<p id="liaTexte" style="margin:10px 0">Bonjour ! Je suis Lia. Choisis un service, mets le montant et le numéro, puis appuie sur Payer avec Pi.</p>
+<label>Choisir langue</label>
+<select id="langue" onchange="changerLangue()">
+<option value="fr">🇫🇷 Français</option>
+<option value="ln">🇨🇩 Lingala</option>
+<option value="en">🇬🇧 English</option>
+<option value="sw">🇹🇿 Swahili</option>
+</select>
+<br><br>
+<button class="lia-btn" onclick="ecouter()">🔊 Écouter</button>
+<button class="lia-btn2" onclick="arreter()">⏹️ Arrêter</button>
 </div>
 
 <script>
@@ -53,28 +65,44 @@ let serviceChoisi = '';
 const Pi = window.Pi;
 Pi.init({ version: "2.0" });
 
+const messages = {
+  fr: "Bonjour ! Je suis Lia. Choisis un service, mets le montant et le numéro, puis appuie sur Payer avec Pi.",
+  ln: "Mbote ! Ngai Lia. Pona service, tia montant na numero, na sima finisa Payer avec Pi.",
+  en: "Hello! I am Lia. Choose a service, enter the amount and number, then press Pay with Pi.",
+  sw: "Habari! Mimi ni Lia. Chagua huduma, weka kiasi na namba, kisha bonyeza Lipa na Pi."
+};
+const voix = { fr: "fr-FR", ln: "fr-FR", en: "en-US", sw: "sw-TZ" };
+
+function changerLangue(){
+  const l = document.getElementById('langue').value;
+  document.getElementById('liaTexte').innerText = messages[l];
+}
+function ecouter(){
+  const l = document.getElementById('langue').value;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(messages[l]);
+  u.lang = voix[l];
+  speechSynthesis.speak(u);
+}
+function arreter(){ speechSynthesis.cancel(); }
+
 function choisir(btn, service){
   serviceChoisi = service;
   document.querySelectorAll('.service button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('status').innerText = 'Service : ' + service;
 }
-
 async function payer(){
   const montant = document.getElementById('montant').value;
   const numero = document.getElementById('numero').value;
   const status = document.getElementById('status');
-
   if(!serviceChoisi){ status.innerText = 'Choisissez un service svp'; return; }
   if(!montant || montant <= 0){ status.innerText = 'Mettez un montant svp'; return; }
   if(!numero){ status.innerText = 'Mettez le numéro svp'; return; }
-
   status.innerText = 'Connexion à Pi...';
-
   try{
     const auth = await Pi.authenticate(['username','payments'], function(p){});
     status.innerText = 'Bonjour ' + auth.user.username + ', paiement en cours...';
-
     await Pi.createPayment({
       amount: parseFloat(montant),
       memo: serviceChoisi + ' - ' + numero,
@@ -85,9 +113,7 @@ async function payer(){
       onCancel: function(paymentId){ status.innerText = 'Paiement annulé'; },
       onError: function(error){ status.innerText = 'Erreur : ' + error; }
     });
-  }catch(e){
-    status.innerText = 'Ouvrez dans Pi Browser svp';
-  }
+  }catch(e){ status.innerText = 'Ouvrez dans Pi Browser svp'; }
 }
 </script>
 </body>
