@@ -58,19 +58,6 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;fo
 <button class="lia-btn" style="padding:6px 10px;font-size:12px" onclick="ecouter()">🔊 Écouter</button>
 <button class="lia-btn2" style="padding:6px 10px;font-size:12px" onclick="arreter()">⏹️ Arrêter</button>
 </div>
-<p id="liaTexte" style="margin:10px 0">Bonjour ! Je suis Lia. Choisis un service, mets le montant et le numéro, puis appuie sur Payer avec Pi.</p>
-<label>Choisir langue</label>
-<select id="langue" onchange="changerLangue()">
-<option value="fr">🇫🇷 Français</option>
-<option value="ln">🇨🇩 Lingala</option>
-<option value="en">🇬🇧 English</option>
-<option value="sw">🇹🇿 Swahili</option>
-</select>
-<br><br>
-<button class="lia-btn" onclick="ecouter()">🔊 Écouter</button>
-<button class="lia-btn2" onclick="arreter()">⏹️ Arrêter</button>
-</div>
-
 <script>
 let serviceChoisi = '';
 const Pi = window.Pi;
