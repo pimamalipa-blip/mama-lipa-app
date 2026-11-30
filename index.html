@@ -45,8 +45,19 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;fo
 <div id="status"></div>
 </div>
 
-<div class="card">
-<h3 style="margin:0">👩🏾‍💻 Lia, ton assistante</h3>
+<div class="card" style="padding:12px;margin-top:5px">
+<h3 style="margin:0;font-size:14px;color:#999">👩🏾‍💻 Lia</h3>
+<p id="liaTexte" style="margin:8px 0;font-size:12px;color:#888">Bonjour ! Je suis Lia. Choisis un service, mets le montant et le numéro, puis appuie sur Payer avec Pi.</p>
+<select id="langue" onchange="changerLangue()" style="padding:8px;font-size:12px">
+<option value="fr">🇫🇷 Français</option>
+<option value="ln">🇨🇩 Lingala</option>
+<option value="en">🇬🇧 English</option>
+<option value="sw">🇹🇿 Swahili</option>
+</select>
+<br><br>
+<button class="lia-btn" style="padding:6px 10px;font-size:12px" onclick="ecouter()">🔊 Écouter</button>
+<button class="lia-btn2" style="padding:6px 10px;font-size:12px" onclick="arreter()">⏹️ Arrêter</button>
+</div>
 <p id="liaTexte" style="margin:10px 0">Bonjour ! Je suis Lia. Choisis un service, mets le montant et le numéro, puis appuie sur Payer avec Pi.</p>
 <label>Choisir langue</label>
 <select id="langue" onchange="changerLangue()">
