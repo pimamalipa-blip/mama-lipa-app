@@ -92,6 +92,7 @@ boite.scrollIntoView({behavior:"smooth"});
 } else {
 boite.style.display = boite.style.display === "none" ? "block" : "none";
 }
+}
 var choixSwahili="<p>Lia: Jambo! Mimi ni Lia, msaidizi wako. Chagua huduma yako: Canal+, StarTimes, Airtel, Vodacom, Orange.</p>";
 var choixAnglais="<p>Lia: Hello! I'm Lia, your assistant. Choose your service: Canal+, StarTimes, Airtel, Vodacom, Orange.</p>";
 function choisirLia(nom){ if(nom=="fr"){document.getElementById("boiteLia").innerHTML=choixFrancais;}else if(nom=="li"){document.getElementById("boiteLia").innerHTML=choixLingala;}else if(nom=="sw"){document.getElementById("boiteLia").innerHTML=choixSwahili;}else if(nom=="en"){document.getElementById("boiteLia").innerHTML=choixAnglais;} }
