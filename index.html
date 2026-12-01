@@ -38,7 +38,7 @@ input{width:90%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10p
 <button onclick="choisir(this,'Africell')" style="background:white;border:1px solid #eee;border-radius:12px;padding:10px;height:70px;">
 <img src="https://images.seeklogo.com/logo-png/40/1/africell-logo-png_seeklogo-402658.png" style="width:100%;height:100%;object-fit:contain;">
 </button>
-  <button onclick="choisir(this,'Canal+')" style="background:white;border:1px solid #eee;border-radius:12px;padding:10px;height:70px;">
+<button onclick="choisir(this,'Canal+')" style="background:white;border:1px solid #eee;border-radius:12px;padding:10px;height:70px;">
 <img src="https://images.seeklogo.com/logo-png/2/1/canal-plus-logo-png_seeklogo-25565.png" style="width:100%;height:100%;object-fit:contain;">
 </button>
 
@@ -92,8 +92,9 @@ boite.scrollIntoView({behavior:"smooth"});
 } else {
 boite.style.display = boite.style.display === "none" ? "block" : "none";
 }
-}
-function choisirLia(nom){ if(nom=="fr"){document.getElementById("boiteLia").innerHTML=choixFrancais;}else{document.getElementById("boiteLia").innerHTML=choixLingala;} }
+var choixSwahili="<p>Lia: Jambo! Mimi ni Lia, msaidizi wako. Chagua huduma yako: Canal+, StarTimes, Airtel, Vodacom, Orange.</p>";
+var choixAnglais="<p>Lia: Hello! I'm Lia, your assistant. Choose your service: Canal+, StarTimes, Airtel, Vodacom, Orange.</p>";
+function choisirLia(nom){ if(nom=="fr"){document.getElementById("boiteLia").innerHTML=choixFrancais;}else if(nom=="li"){document.getElementById("boiteLia").innerHTML=choixLingala;}else if(nom=="sw"){document.getElementById("boiteLia").innerHTML=choixSwahili;}else if(nom=="en"){document.getElementById("boiteLia").innerHTML=choixAnglais;} }
 function ecouterTexte(){ var texte=document.getElementById("boiteLia").innerText.replace("🎧 Ecouter","").replace("X Fermer","").replace("Fermer",""); try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(texte); u.lang="fr-FR"; speechSynthesis.speak(u); }catch(e){} setTimeout(function(){ var a=new Audio("https://api.streamelements.com/kappa/v2/speech?voice=Brian&text="+encodeURIComponent(texte)); a.play().catch(function(){}); }, 800); }
 document.addEventListener("click", function(e){ if(e.target && e.target.innerText && e.target.innerText.includes("Ecouter")){ ecouterTexte(); } });choixFrancais = "Super ! Tu as choisi le Français. Maintenant, choisis ton service ci-dessus : Vodacom, Orange ou Airtel.  <button>🎧 Ecouter</button><button onclick='fermerLia()'>X Fermer</button>";
 choixLingala = "Malonga ! Oponi Lingala. Sikoyo, ponaka service na yo likolo : Vodacom, Orange to Airtel. <button>🎧 Ecouter</button><button onclick='fermerLia()'>X Fermer</button>";
