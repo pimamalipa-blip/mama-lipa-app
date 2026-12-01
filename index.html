@@ -185,7 +185,7 @@ const auth=await Pi.authenticate(['username','payments'],function(p){});
 status.innerText="Mbote "+auth.user.username+"! Ouverture du Wallet...";
 await Pi.createPayment({amount:parseFloat(montant),memo:"Mama Lipa - "+serviceChoisi+" - "+numero,metadata:{service:serviceChoisi,numero:numero}},{
 onReadyForServerApproval: async function(paymentId){ status.innerText="En attente... ID: "+paymentId; await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({paymentId: paymentId})}); },
-onReadyForServerCompletion: async function(paymentId,txid){ await fetch('/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({paymentId: paymentId, txid: txid})}); status.innerText="Paiement réussi! Merci! Tx: "+txid; alert("Paiement Mama Lipa réussi!"); },
+onReadyForServerCompletion: async function(paymentId,txid){ await fetch('/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({paymentId: paymentId, txid: txid})});  status.innerHTML="Paiement réussi! Merci! Tx: "+txid+"<br><br><div style='text-align:center; padding:15px; background:#F3E8FF; border-radius:15px; border:1px solid #A855F7;'><p style='font-size:20px;'>🎉 Merci !</p><p>Ton forfait est activé.</p><p style='color:#7C3AED;'><b>Mama Lipa te remercie. 💜</b></p></div>"; alert("Paiement Mama Lipa réussi!"); },
 onCancel:function(paymentId){status.innerText="Paiement annulé";},
 onError:function(error,payment){status.innerText="Erreur: "+error;alert("Erreur: "+JSON.stringify(error));}
 });
