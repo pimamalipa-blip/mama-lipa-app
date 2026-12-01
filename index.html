@@ -46,7 +46,17 @@ input{width:90%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10p
 <img src="https://images.seeklogo.com/logo-png/35/1/startimes-logo-png_seeklogo-354934.png" style="width:100%;height:100%;object-fit:contain;">
 </button>
 </div>
-
+<div id="forfaits"></div>
+<input id="numero" placeholder="Ton numéro">
+<input id="montant" placeholder="Montant">
+<button onclick="payer()">Payer avec Pi</button>
+<p id="status"></p>
+<button onclick="ouvrirLia()">Parler à Lia</button>
+<div id="boiteLia" style="display:none">
+<p id="messageLia"></p>
+<input id="entreeLia" placeholder="Écris à Lia">
+<button onclick="envoyerLia()">Envoyer</button>
+</div>
 
 <script>
 let serviceChoisi = "";
