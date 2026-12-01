@@ -47,12 +47,12 @@ input{width:90%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10p
 </button>
 </div>
 <div id="forfaits"></div>
-<input id="numero" placeholder="Ton numéro">
 <input id="montant" placeholder="Montant">
+<input id="numero" placeholder="Ton numéro">
 <button onclick="payer()">Payer avec Pi</button>
 <p id="status"></p>
 <button onclick="ouvrirLia()">Parler à Lia</button>
-<div id="boiteLia" style="display:none">
+<div id="boiteLia" style="display:none; background:white; border-radius:15px; padding:15px; margin-top:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2)">
 <p id="messageLia"></p>
 <input id="entreeLia" placeholder="Écris à Lia">
 <button onclick="envoyerLia()">Envoyer</button>
