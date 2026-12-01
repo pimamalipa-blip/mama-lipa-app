@@ -52,10 +52,16 @@ input{width:90%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10p
 <button onclick="payer()">Payer avec Pi</button>
 <p id="status"></p>
 <button onclick="ouvrirLia()">Parler à Lia</button>
-<div id="boiteLia" style="display:none; background:white; border-radius:15px; padding:15px; margin-top:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2)">
-<p id="messageLia"></p>
+<div id="boiteLia" style="display:none; position:fixed; bottom:20px; right:20px; width:280px; background:white; border-radius:20px; padding:15px; box-shadow:0 5px 20px rgba(0,0,0,0.3); z-index:1000">
+<p id="messageLia">Lia: Bonjour ! Choisis ta langue</p>
+<button onclick="choisirLangue('Français')">Français</button>
+<button onclick="choisirLangue('Lingala')">Lingala</button>
+<button onclick="choisirLangue('Swahili')">Swahili</button>
+<button onclick="choisirLangue('Anglais')">Anglais</button>
+<br><br>
 <input id="entreeLia" placeholder="Écris à Lia">
 <button onclick="envoyerLia()">Envoyer</button>
+<button onclick="ecouterTexte()">🔊 Écouter</button>
 </div>
 
 <script>
