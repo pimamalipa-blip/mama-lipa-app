@@ -93,8 +93,8 @@ boite.scrollIntoView({behavior:"smooth"});
 boite.style.display = boite.style.display === "none" ? "block" : "none";
 }
 }
-var choixSwahili="<p>Lia: Jambo! Mimi ni Lia, msaidizi wako. Chagua huduma yako: Canal+, StarTimes, Airtel, Vodacom, Orange.</p>";
-var choixAnglais="<p>Lia: Hello! I'm Lia, your assistant. Choose your service: Canal+, StarTimes, Airtel, Vodacom, Orange.</p>";
+var choixSwahili='<p>Lia: Jambo! Mimi ni Lia, msaidizi wako. Chagua huduma yako: Canal+, StarTimes, Airtel, Vodacom, Orange.</p><button onclick="ecouterTexte(\'Jambo Mimi ni Lia\')">Ecouter</button> <button onclick="ouvrirLia()">Retour</button> <button onclick="fermerLia()">Fermer</button>';
+var choixAnglais='<p>Lia: Hello! I am Lia, your assistant. Choose your service: Canal+, StarTimes, Airtel, Vodacom, Orange.</p><button onclick="ecouterTexte(\'Hello I am Lia\')">Listen</button> <button onclick="ouvrirLia()">Back</button> <button onclick="fermerLia()">Close</button>';
 function choisirLia(nom){ if(nom=="fr"){document.getElementById("boiteLia").innerHTML=choixFrancais;}else if(nom=="li"){document.getElementById("boiteLia").innerHTML=choixLingala;}else if(nom=="sw"){document.getElementById("boiteLia").innerHTML=choixSwahili;}else if(nom=="en"){document.getElementById("boiteLia").innerHTML=choixAnglais;} }
 function ecouterTexte(){ var texte=document.getElementById("boiteLia").innerText.replace("🎧 Ecouter","").replace("X Fermer","").replace("Fermer",""); try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(texte); u.lang="fr-FR"; speechSynthesis.speak(u); }catch(e){} setTimeout(function(){ var a=new Audio("https://api.streamelements.com/kappa/v2/speech?voice=Brian&text="+encodeURIComponent(texte)); a.play().catch(function(){}); }, 800); }
 document.addEventListener("click", function(e){ if(e.target && e.target.innerText && e.target.innerText.includes("Ecouter")){ ecouterTexte(); } });choixFrancais = "Super ! Tu as choisi le Français. Maintenant, choisis ton service ci-dessus : Vodacom, Orange ou Airtel.  <button>🎧 Ecouter</button><button onclick='fermerLia()'>X Fermer</button>";
