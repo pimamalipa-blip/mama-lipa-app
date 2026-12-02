@@ -213,6 +213,7 @@ onError:function(error,payment){status.innerText="Erreur: "+error;alert("Erreur:
 .bottom-nav button.active{color:#7c3aed;font-weight:bold}
 .bottom-nav span{font-size:20px}
 body{padding-bottom:130px !important}
+.pi-browser .bottom-nav{bottom:55px !important;}  
 .popup-bg{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
 .popup-bg.show{display:flex}
 .popup{background:white;border-radius:20px;padding:24px;text-align:center;max-width:320px;width:100%}
@@ -253,5 +254,10 @@ function closePopup(){
   document.querySelector('.bottom-nav button').classList.add('active');
 }
 </script>
+<script>
+if(navigator.userAgent.includes("PiBrowser")){
+  document.body.classList.add("pi-browser");
+}
+</script>  
 </body>
 </html>
