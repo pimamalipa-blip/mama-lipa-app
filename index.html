@@ -223,12 +223,41 @@ body{padding-bottom:130px !important}
 .popup{background:white;border-radius:20px;padding:24px;text-align:center;max-width:320px;width:100%}
 .popup button{background:#7c3aed;color:white;border:none;padding:10px 20px;border-radius:20px;margin-top:14px;cursor:pointer}
 </style>
+<!-- PAGES HISTORIQUE / PORTEFEUILLE / PROFIL -->
 
+<div id="page-historique" class="page-section" style="display:none; padding:16px;">
+  <h2>📜 Historique</h2>
+  <p style="color:#666;">Aucune transaction pour le moment.</p>
+  <div style="background:#f3e8ff; padding:14px; border-radius:14px;">
+    <b>Bienvenue dans ton Historique !</b><br>
+    Ici tu verras tous tes paiements Vodacom, Orange, Airtel, Canal+, SNEL...
+  </div>
+</div>
+
+<div id="page-portefeuille" class="page-section" style="display:none; padding:16px;">
+  <h2>👛 Portefeuille</h2>
+  <div style="background:linear-gradient(135deg,#7c3aed,#a855f7); color:white; padding:20px; border-radius:18px;">
+    <small>Solde Pi</small><br>
+    <b style="font-size:28px;">0,00 Pi</b><br>
+    <small>Mama Lipa • Congo Kinshasa</small>
+  </div>
+  <p style="margin-top:14px;">Ton solde Pi apparaîtra ici quand tu connecteras ton wallet Pi.</p>
+</div>
+
+<div id="page-profil" class="page-section" style="display:none; padding:16px;">
+  <h2>👤 Profil</h2>
+  <div style="background:#fff; border:1px solid #eee; padding:16px; border-radius:16px;">
+    <b>Utilisateur Mama Lipa</b><br>
+    Kinshasa, Congo 🇨🇩<br><br>
+    📱 Numéro : Non renseigné<br>
+    💜 Membre depuis : Décembre 2026
+  </div>
+</div>
 <div class="bottom-nav">
   <button class="active" onclick="goHome(this)">🏠<br>Accueil</button>
-  <button onclick="showSoon(this,'Historique')">🕒<br>Historique</button>
-  <button onclick="showSoon(this,'Portefeuille')">👛<br>Portefeuille</button>
-  <button onclick="showSoon(this,'Profil')">👤<br>Profil</button>
+  <button onclick="showSection(this,'page-historique')">🕒<br>Historique</button>
+  <button onclick="showSection(this,'page-portefeuille')">👛<br>Portefeuille</button>
+  <button onclick="showSection(this,'page-profil')">👤<br>Profil</button>
 </div>
 
 <div class="popup-bg" id="popup" onclick="closePopup()">
@@ -241,16 +270,18 @@ body{padding-bottom:130px !important}
 </div>
 
 <script>
-function showSoon(btn, titre){
+function showSection(btn, pageId){
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('popup-title').innerText = titre;
-  document.getElementById('popup').classList.add('show');
-}
+  document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
+  document.getElementById(pageId).style.display='block';
+  window.scrollTo({top:0, behavior:'smooth'});
 function goHome(btn){
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
+  document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
   window.scrollTo({top:0, behavior:'smooth'});
+}
 }
 function closePopup(){
   document.getElementById('popup').classList.remove('show');
