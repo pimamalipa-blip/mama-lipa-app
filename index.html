@@ -126,7 +126,9 @@ voix.rate = 1;
 speechSynthesis.speak(voix);
 }
 function choisirBouquet(prix){
-document.getElementById('montant').value=prix;
+const TAUX = 0.2;
+let montantPi = prix * TAUX;
+document.getElementById('montant').value = montantPi.toFixed(2);
 }
 
 function afficherForfaits(nom){
