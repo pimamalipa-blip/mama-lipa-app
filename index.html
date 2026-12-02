@@ -124,7 +124,10 @@ let voix = new SpeechSynthesisUtterance(texte);
 voix.lang = 'fr-FR';
 voix.rate = 1;
 speechSynthesis.speak(voix);
-}  
+}
+function choisirBouquet(prix){
+document.getElementById('montant').value=prix;
+}
 
 function afficherForfaits(nom){
 let html="";
@@ -169,11 +172,11 @@ html+='<button onclick="choisirForfait(50, \'Africell 118Go - 30J\')" style="mar
 html+='<button onclick="choisirForfait(100, \'Africell 280Go - 30J\')" style="margin:5px;padding:10px;">Africell 280Go - 100$</button>';
 } 
 if(nom=="Canal+"){
-html="<p><b>Canal+ - Choisis ton bouquet</b></p><p>ACCESS - 10 $<br>ÉVASION - 20 $<br>ACCESS+ - 30 $<br>ÉVASION+ - 40 $<br>TOUT CANAL+ - 50 $</p>";
+html="<p><b>Canal+ - Choisis ton bouquet</b></p><button onclick=\"choisirBouquet(10)\">ACCESS - 10 $</button><br><button onclick=\"choisirBouquet(20)\">ÉVASION - 20 $</button><br><button onclick=\"choisirBouquet(30)\">ACCESS+ - 30 $</button><br><button onclick=\"choisirBouquet(40)\">ÉVASION+ - 40 $</button><br><button onclick=\"choisirBouquet(50)\">TOUT CANAL+ - 50 $</button>";
 }
 
 if(nom=="StarTimes"){
-html="<p><b>StarTimes - Choisis ton bouquet</b></p><p>NOVA - 4,5 $<br>BASIC - 8 $<br>CLASSIC - 16 $<br>SMART - 9,5 $<br>SUPER - 19 $<br>GLOBAL - 25 $</p>";
+html="<p><b>StarTimes - Choisis ton bouquet</b></p><button onclick=\"choisirBouquet(5)\">BASIC - 5 $</button><br><button onclick=\"choisirBouquet(10)\">CLASSIC - 10 $</button><br><button onclick=\"choisirBouquet(15)\">SMART - 15 $</button><br><button onclick=\"choisirBouquet(20)\">SUPER - 20 $</button><br><button onclick=\"choisirBouquet(25)\">MAX - 25 $</button>";
 }
 if(nom=="SNEL"){
 html="<p><b>SNEL - Bientôt disponible</b></p><p>Nos offres SNEL arrivent très bientôt sur PiPay. Restez connectés !</p>";
