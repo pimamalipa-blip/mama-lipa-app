@@ -278,13 +278,9 @@ function showSection(btn, pageId){
  document.querySelector('.container').style.display='none';
   window.scrollTo({top:0, behavior:'smooth'});
 function goHome(btn){
-  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
-  window.scrollTo({top:0, behavior:'smooth'});
-document.querySelector('.container').style.display='block'; 
+  window.location.reload();
 }
-}
+
 function closePopup(){
   document.getElementById('popup').classList.remove('show');
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
