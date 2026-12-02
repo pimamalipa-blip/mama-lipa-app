@@ -275,12 +275,14 @@ function showSection(btn, pageId){
   btn.classList.add('active');
   document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
   document.getElementById(pageId).style.display='block';
+ document.querySelector('.container').style.display='none';
   window.scrollTo({top:0, behavior:'smooth'});
 function goHome(btn){
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
   window.scrollTo({top:0, behavior:'smooth'});
+document.querySelector('.container').style.display='block'; 
 }
 }
 function closePopup(){
