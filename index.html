@@ -285,14 +285,16 @@ body{padding-bottom:130px !important}
     Kinshasa, Congo 🇨🇩<br><br>
     📱 Numéro : Non renseigné<br>
     💜 Membre depuis : Décembre 2026
-  </div>
 </div>
-<button onclick="logout()" style="width:90%;margin:15px 5%;padding:12px;background:#ff3b30;color:white;border:none;border-radius:10px;font-weight:bold;">🚪 Déconnexion</button>
+<button onclick="logout()" style="width:100%;padding:14px;border:none;border-radius:12px;background:#f3f4f6;color:#dc2626;font-weight:700;font-size:15px;cursor:pointer;margin-top:16px;">Déconnexion</button> 
+</div>
+
 <div class="bottom-nav" id="bottomNav" style="display:none">
   <button class="active" onclick="goHome(this)">🏠<br>Accueil</button>
   <button onclick="showSection(this,'page-historique')">🕒<br>Historique</button>
   <button onclick="showSection(this,'page-portefeuille')">👛<br>Portefeuille</button>
   <button onclick="showSection(this,'page-profil')">👤<br>Profil</button>
+
 </div>
 
 <div class="popup-bg" id="popup" onclick="closePopup()">
@@ -304,7 +306,11 @@ body{padding-bottom:130px !important}
   </div>
 </div>
 
-<script>
+ function logout(){
+  const popup = document.getElementById('logoutPopup');
+  if(popup) popup.style.display = 'flex';
+}
+
 function showSection(btn, pageId){
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
@@ -320,14 +326,7 @@ document.getElementById('bottomNav').style.display='flex';
 window.scrollTo(0,0);
 }
 
- function logout(){
-  document.getElementById('accueilPage').style.display='block';
-  document.getElementById('homePage').style.display='none';
-  document.getElementById('bottomNav').style.display='none';
-  document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
-  document.querySelector('.container').style.display='block';
-  window.scrollTo(0,0);
-}
+ 
 
 
 function closePopup(){
