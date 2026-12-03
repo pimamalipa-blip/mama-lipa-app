@@ -313,7 +313,11 @@ function showSection(btn, pageId){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function goHome(btn){
-  window.location.reload();
+document.getElementById('accueilPage').style.display='none';
+document.getElementById('homePage').style.display='block';
+document.getElementById('bottomNav').style.display='flex';
+window.scrollTo(0,0);
+} 
 }
 
 function closePopup(){
