@@ -3,335 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mama Lipa - Paiement Pi Congo Kinshasa</title>
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<title>Mama Lipa</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f8f8f8;margin:0;padding:20px;text-align:center}
-.card{background:white;border-radius:20px;padding:20px;max-width:400px;margin:auto;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
-h1{color:#6C2BD9}
-.service{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:15px 0}.service button{width:31%;box-sizing:border-box}
-.service button{flex:0 0 30%;padding:10px;border:1px solid #ddd;border-radius:12px;background:white;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:bold}
-.service button.active{background:#6C2BD9;color:white}
-#forfaits button{padding:10px 12px;border-radius:15px;border:1px solid #ddd;background:#fff;cursor:pointer;margin:5px}
-input{width:90%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10px 0;font-size:16px}
-.pay{background:#6C2BD9;color:white;border:none;padding:15px;width:100%;border-radius:15px;font-size:18px;font-weight:bold;cursor:pointer}
-#status{margin-top:15px;font-size:14px;color:#333}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background: #f2f2f2; padding-bottom: 80px; }
+.card { background: white; margin: 15px; padding: 20px; border-radius: 15px; }
+.logo { font-size: 28px; font-weight: bold; color: #6a1b9a; text-align: center; }
+.btn { width: 100%; padding: 14px; border: none; border-radius: 10px; background: #6a1b9a; color: white; font-size: 16px; margin-top: 10px; }
+.btn2 { background: #eee; color: #333; }
+input { width: 100%; padding: 12px; margin-top: 10px; border: 1px solid #ddd; border-radius: 10px; }
+.page-section { display: none; }
+.page-section.active { display: block; }
+#accueilPage { display: block; padding: 40px 20px; text-align: center; }
+#bottomNav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: white; flex-direction: row; justify-content: space-around; padding: 12px 0; border-top: 1px solid #ddd; }
+#bottomNav button { background: none; border: none; font-size: 14px; color: #888; }
+#bottomNav button.active { color: #6a1b9a; font-weight: bold; }
+.solde { background: #6a1b9a; color: white; text-align: center; }
+.solde h1 { font-size: 32px; margin: 10px 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+.grid button { padding: 15px; border: none; border-radius: 10px; background: #f3e5f5; font-size: 15px; }
+.item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #eee; }
 </style>
 </head>
 <body>
- <!-- ===== PAGE D'ACCUEIL - A COLLER LIGNE 22 ===== -->
-<div id="accueilPage" style="max-width:400px; margin:0 auto; padding:30px 20px; text-align:center; font-family:sans-serif; background:#fff; min-height:100vh;">
-  <img src="IMG-20261203-WA2397.jpg" style="width:130px; height:auto;" alt="Mama Lipa" />
-  <h1 style="color:#7C3AED; margin:5px 0;">Mama Lipa</h1>
-  <p style="color:#666; margin:0;">Payez tout, en Pi. Sans stress.</p>
-  <p style="font-size:13px; color:#888;">Vodacom • Airtel • Canal+ • StarTimes • Électricité</p>
-  <button onclick="entrerApp()" style="width:100%; padding:16px; background:#7C3AED; color:white; border:none; border-radius:14px; font-size:17px; font-weight:bold; margin-top:25px; cursor:pointer;">Tester l'app →</button>
-  <p style="font-size:12px; color:#999;">Accès rapide, sans compte - pour tester</p>
-  <div style="margin:15px 0; color:#ccc;">— ou —</div>
-  <button onclick="entrerApp()" style="width:100%; padding:13px; background:#FFC107; color:#000; border:none; border-radius:14px; font-size:15px; font-weight:bold; cursor:pointer;">Se connecter avec Pi</button>
-  <button onclick="alert('Bientôt. Clique sur Tester l\'app')" style="width:100%; padding:13px; background:white; color:#7C3AED; border:1px solid #7C3AED; border-radius:14px; font-size:15px; margin-top:10px; cursor:pointer;">Créer un compte</button>
-  <p style="font-size:12px; color:#aaa; margin-top:25px;">Fait avec 💜 pour tous</p>
+
+<!-- PAGE 1 : ACCUEIL / CONNEXION -->
+<div id="accueilPage">
+  <div class="logo">💜 Mama Lipa</div>
+  <p style="margin:15px 0">Envoyez, recevez et payez facilement.</p>
+  <input placeholder="Numéro de téléphone">
+  <input type="password" placeholder="Code PIN">
+  <button class="btn" onclick="entrerApp()">Entrer</button>
 </div>
- <script>
-function entrerApp(){
-  document.getElementById('accueilPage').style.display='none';
-  document.getElementById('homePage').style.display='block';
- document.getElementById('bottomNav').style.display='flex';
+
+<!-- PAGE 2 : HOME -->
+<div class="card page-section" id="homePage">
+  <p>Bonjour, Marceline 👋</p>
+  <div class="card solde" style="margin:15px 0">
+    <p>Solde disponible</p>
+    <h1>25 000 CDF</h1>
+    <p>**** 1234</p>
+  </div>
+  <div class="grid">
+    <button>📤 Envoyer</button>
+    <button>📥 Recevoir</button>
+    <button>💳 Payer facture</button>
+    <button>📱 Acheter crédit</button>
+  </div>
+  <h3 style="margin-top:20px">Transactions récentes</h3>
+  <div class="item"><span>Reçu de Maman</span><b>+10 000</b></div>
+  <div class="item"><span>Envoyé à Sarah</span><b>-5 000</b></div>
+</div>
+
+<!-- PAGE 3 : HISTORIQUE -->
+<div class="card page-section" id="historiquePage">
+  <h2>Historique</h2>
+  <div class="item"><span>Reçu de Maman - 02/12</span><b style="color:green">+10 000</b></div>
+  <div class="item"><span>Envoyé à Sarah - 01/12</span><b style="color:red">-5 000</b></div>
+  <div class="item"><span>Achat crédit - 30/11</span><b style="color:red">-2 000</b></div>
+</div>
+
+<!-- PAGE 4 : PORTEFEUILLE -->
+<div class="card page-section" id="portefeuillePage">
+  <h2>Portefeuille</h2>
+  <p style="margin-top:10px">Solde total : <b>25 000 CDF</b></p>
+  <button class="btn">Ajouter de l'argent</button>
+  <button class="btn btn2">Retirer</button>
+</div>
+
+<!-- PAGE 5 : PROFIL -->
+<div class="card page-section" id="profilPage">
+  <h2>Profil</h2>
+  <p style="margin-top:15px"><b>Marceline Ngeni</b></p>
+  <p>+243 900 000 000</p>
+  <p>marceline@email.com</p>
+  <button class="btn btn2" style="margin-top:20px">Modifier profil</button>
+  <button class="btn" style="background:#d32f2f" onclick="deconnexion()">Déconnexion</button>
+</div>
+
+<!-- BARRE DU BAS -->
+<div id="bottomNav">
+  <button id="nav-home" class="active" onclick="showPage('homePage')">🏠<br>Accueil</button>
+  <button id="nav-hist" onclick="showPage('historiquePage')">🧾<br>Historique</button>
+  <button id="nav-port" onclick="showPage('portefeuillePage')">👛<br>Portefeuille</button>
+  <button id="nav-prof" onclick="showPage('profilPage')">👤<br>Profil</button>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page-section').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('#bottomNav button').forEach(function(b){ b.classList.remove('active'); });
+  if(id==='homePage') document.getElementById('nav-home').classList.add('active');
+  if(id==='historiquePage') document.getElementById('nav-hist').classList.add('active');
+  if(id==='portefeuillePage') document.getElementById('nav-port').classList.add('active');
+  if(id==='profilPage') document.getElementById('nav-prof').classList.add('active');
   window.scrollTo(0,0);
 }
-</script>
-
-<!-- ===== FIN PAGE D'ACCUEIL ===== -->
-<div class="card page-section" id="homePage" style="display:none;">
-<h1>Mama Lipa</h1>
-<p>Paiement Pi pour Congo Kinshasa</p>
-<p>Choisis ton service:</p>
-<div class="service">
-<button onclick="choisir(this,'Vodacom')" style="background:white;border:1px solid #eee;border-radius:12px;padding:10px;height:70px;">
-<img src="IMG-20261203-WA3701.jpg" style="width:100%;height:100%;object-fit:contain;">
-</button>
-
-<button onclick="choisir(this,'Orange')" style="background:white;border:1px solid #eee;border-radius:12px;padding:10px;height:70px;">
-<img src="https://images.seeklogo.com/logo-png/45/1/orange-telecom-egypt-logo-png_seeklogo-455246.png" style="width:100%;height:100%;object-fit:contain;">
-</button>
-
-<button onclick="choisir(this,'Airtel')" style="background:white;border:1px solid #eee;border-radius:12px;padding:10px;height:70px;">
-<img src="https://w7.pngwing.com/pngs/800/439/png-transparent-bharti-airtel-limited-hd-logo-thumbnail.png" style="width:100%;height:100%;object-fit:contain;">
-</button>
-<button onclick="choisir(this,'Africell')" style="background:white;border:1px solid #eee;border-radius:12px;padding:10px;height:70px;">
-<img src="https://images.seeklogo.com/logo-png/40/1/africell-logo-png_seeklogo-402658.png" style="width:100%;height:100%;object-fit:contain;">
-</button>
-<button onclick="choisir(this,'Canal+')" style="background:white;border:1px solid #eee;border-radius:12px;padding:10px;height:70px;">
-<img src="https://images.seeklogo.com/logo-png/2/1/canal-plus-logo-png_seeklogo-25565.png" style="width:100%;height:100%;object-fit:contain;">
-</button>
-
-<button onclick="choisir(this,'StarTimes')" style="background:white;border:1px solid #eee;border-radius:12px;padding:10px;height:70px;">
-<img src="https://images.seeklogo.com/logo-png/35/1/startimes-logo-png_seeklogo-354934.png" style="width:100%;height:100%;object-fit:contain;">
-</button>
-<button onclick="choisir(this,'SNEL')" style="background:white;border:1px solid #eee;border-radius:12px;padding:5px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-<img src="https://www.souverainprimaire.net/wp-content/uploads/2026/04/snel.png" style="width:80%;height:40px;object-fit:contain;">
-<span style="font-size:11px;font-weight:bold;color:#333;">SNEL</span>
- 
-</button>
-<button onclick="choisir(this,'REGIDESO')" style="background:white;border:1px solid #eee;border-radius:12px;padding:5px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-<img src="https://regideso.cd/_next/image?url=%2Fassets%2Fimages%2Ficons%2Ficon.png&w=3840&q=75" style="width:80%;height:40px;object-fit:contain;">
-<span style="font-size:11px;font-weight:bold;color:#0B10EE;">REGIDESO</span>
-</button>
-
-
-
-
-</div>
-<div id="forfaits"></div>
-<input id="montant" placeholder="Montant en Pi">
-<input id="numero" placeholder="Ton numéro">
-<button onclick="payer()" style="background:#7c3aed;color:white;border:none;padding:15px;width:100%;border-radius:12px;font-size:18px;font-weight:bold;">Payer avec Pi</button>
-<p id="status"></p>
-<button onclick="ouvrirLia()" style="background:white;color:#7c3aed;border:2px solid #7c3aed;padding:12px;width:100%;border-radius:12px;font-size:16px;font-weight:bold;">💬 Parler à Lia - Ask Assistant IA</button>
-<div id="boiteLia" style="display:none; background:white; border-radius:15px; padding:15px; margin-top:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2)">
-<p id="messageLia">Lia: Bonjour ! Choisis ta langue 💜</p>
-
-<button onclick="choisirLia('fr')">Français</button>
-<button onclick="choisirLia('li')">Lingala</button>
-<button onclick="choisirLia('sw')">Swahili</button>
-<button onclick="choisirLia('en')">Anglais</button>
-
-<button onclick="ecouterTexte()">🔊 Écouter</button>
-<button onclick="document.getElementById('boiteLia').style.display='none'">❌ Fermer</button>
-</div>
-
-<script>
-let serviceChoisi = "";
-
-// TAUX A CHANGER PLUS TARD : 1$ = 0,2 Pi
-// Quand la CoreTeam publie la vraie valeur, tu changes juste ce chiffre
-const TAUX = 0.2;
-
-function choisirForfait(prixDollar, label){
-let montantPi = (prixDollar * TAUX).toFixed(2);
-document.getElementById('montant').value = montantPi;
-document.getElementById('status').innerText = "Forfait choisi : " + label + " = " + montantPi + " Pi";
+function entrerApp(){
+  document.getElementById('accueilPage').style.display='none';
+  document.getElementById('bottomNav').style.display='flex';
+  showPage('homePage');
 }
-
-function ouvrirLia(){
-let boite = document.getElementById("boiteLia");
-if(!boite){
-boite = document.createElement("div");
-boite.id = "boiteLia";
-boite.style.cssText="position:fixed;left:12px;bottom:150px;width:300px;background:#fff;border:1px solid #ddd;border-radius:25px;padding:14px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:999;";
-boite.innerHTML='<b> Lia :</b><br>Bonjour, je suis Lia ! Je peux vous aider en francais, lingala, swahili et anglais. Quel forfait voulez-vous ?<br><br><i>Vodacom, Orange, Airtel, Canal+ ou StarTimes ?</i><br><br><button id="btnFr">Francais</button> <button id="btnLi">Lingala</button> <button id="btnSw">Swahili</button> <button id="btnAn">Anglais</button><br><br><button id="btnFermer">X Fermer</button>';
-document.querySelector(".card").appendChild(boite);
-document.getElementById("btnFr").onclick = function(){ choisirLia("fr"); };
-document.getElementById("btnLi").onclick = function(){ choisirLia("li"); };
-document.getElementById("btnSw").onclick = function(){ choisirLia("sw"); };
-document.getElementById("btnAn").onclick = function(){ choisirLia("en"); };
-document.getElementById("btnFermer").onclick = function(){ fermerLia(); };
-boite.scrollIntoView({behavior:"smooth"});
-} else {
-boite.style.display = boite.style.display === "none" ? "block" : "none";
-}
-}
-var choixSwahili="<p>Lia: Jambo! Mimi ni Lia, msaidizi wako. Chagua huduma yako: Canal+, StarTimes, Airtel, Vodacom, Orange.</p><button onclick=\"ecouterTexte('Jambo Mimi ni Lia')\">Ecouter</button> <button onclick=\"location.reload()\">Retour</button> <button onclick=\"fermerLia()\">Fermer</button>";
-var choixAnglais="<p>Lia: Hello! I am Lia, your assistant. Choose your service: Canal+, StarTimes, Airtel, Vodacom, Orange.</p><button onclick=\"ecouterTexte('Hello I am Lia')\">Listen</button> <button onclick=\"location.reload()\">Back</button> <button onclick=\"fermerLia()\">Close</button>";
-function choisirLia(nom){ if(nom=="fr"){document.getElementById("boiteLia").innerHTML=choixFrancais;}else if(nom=="li"){document.getElementById("boiteLia").innerHTML=choixLingala;}else if(nom=="sw"){document.getElementById("boiteLia").innerHTML=choixSwahili;}else if(nom=="en"){document.getElementById("boiteLia").innerHTML=choixAnglais;} }
-function ecouterTexte(){ var texte=document.getElementById("boiteLia").innerText.replace("🎧 Ecouter","").replace("X Fermer","").replace("Fermer",""); try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(texte); u.lang="fr-FR"; speechSynthesis.speak(u); }catch(e){} setTimeout(function(){ var a=new Audio("https://api.streamelements.com/kappa/v2/speech?voice=Brian&text="+encodeURIComponent(texte)); a.play().catch(function(){}); }, 800); }
-document.addEventListener("click", function(e){ if(e.target && e.target.innerText && e.target.innerText.includes("Ecouter")){ ecouterTexte(); } });choixFrancais = "Super ! Tu as choisi le Français. Maintenant, choisis ton service ci-dessus : Vodacom, Orange ou Airtel.  <button>🎧 Ecouter</button><button onclick='fermerLia()'>X Fermer</button>";
-choixLingala = "Malonga ! Oponi Lingala. Sikoyo, ponaka service na yo likolo : Vodacom, Orange to Airtel. <button>🎧 Ecouter</button><button onclick='fermerLia()'>X Fermer</button>";
-function parlerLia(){let b=document.getElementById("boiteLia");if(b){b.style.display="block";}let texte=b.innerText;let voix=new SpeechSynthesisUtterance(texte);voix.lang='fr-FR';speechSynthesis.speak(voix);}
-function ecouterTexte(texte){speechSynthesis.cancel();let voix=new SpeechSynthesisUtterance(texte);voix.lang='fr-FR';speechSynthesis.speak(voix);}
-function fermerLia(){let b=document.getElementById("boiteLia");if(b){b.style.display="none";}}
-function ecouterTexte(){
-speechSynthesis.cancel();
-let texte = document.getElementById("boiteLia").innerText.replace("X Fermer","").replace("Fermer","").replace("Ecouter","");
-let voix = new SpeechSynthesisUtterance(texte);
-voix.lang = 'fr-FR';
-voix.rate = 1;
-speechSynthesis.speak(voix);
-}
-function choisirBouquet(prix){
-const TAUX = 0.2;
-let montantPi = prix * TAUX;
-document.getElementById('montant').value = montantPi.toFixed(2);
-}
-
-function afficherForfaits(nom){
-let html="";
-if(nom=="Vodacom"){
-html="<p><b>Choisis ton forfait Vodacom :</b></p>";
-html+='<button onclick="choisirForfait(1,\'1$ = 1,5 GB - 24h\')">1$ = 1,5 GB - 24h</button>';
-html+='<button onclick="choisirForfait(1,\'1$ = 1 GB - 48h\')">1$ = 1 GB - 48h</button>';
-html+='<button onclick="choisirForfait(2,\'2$ = 2,5 GB - 48h\')">2$ = 2,5 GB - 48h</button>';
-html+='<button onclick="choisirForfait(5,\'5$ = 3,2 GB - 7 jours\')">5$ = 3,2 GB - 7 jours</button>';
-html+='<button onclick="choisirForfait(10,\'10$ = 14 GB - 7 jours\')">10$ = 14 GB - 7 jours</button>';
-html+='<button onclick="choisirForfait(1,\'1$ = 5 GB - Nuit\')">1$ = 5 GB - Nuit</button>';
-}
-if(nom=="Orange"){
-html="<p><b>Choisis ton forfait Orange :</b></p>";
-html+='<button onclick="choisirForfait(2,\'2$ = 5 Go - 72H\')">2$ = 5 Go - 72H</button>';
-html+='<button onclick="choisirForfait(1.5,\'1.50$ = 4 Go - 48H\')">1.50$ = 4 Go - 48H</button>';
-html+='<button onclick="choisirForfait(1.2,\'1.20$ = 3 Go - 48H\')">1.20$ = 3 Go - 48H</button>';
-html+='<button onclick="choisirForfait(1,\'1$ = 2,5 Go - 24H\')">1$ = 2,5 Go - 24H</button>';
-html+='<button onclick="choisirForfait(0.5,\'0.50$ = 1 Go - Jour J\')">0.50$ = 1 Go - Jour J</button>';
-html+='<button onclick="choisirForfait(0.2,\'0.20$ = 120 Mo - 3jrs\')">0.20$ = 120 Mo - 3jrs</button>';
-html+='<button onclick="choisirForfait(0.3,\'0.30$ = 200 Mo - 3jrs\')">0.30$ = 200 Mo - 3jrs</button>';
-html+='<button onclick="choisirForfait(0.5,\'0.50$ = 350 Mo - 3jrs\')">0.50$ = 350 Mo - 3jrs</button>';
-}
-if(nom=="Airtel"){
-html="<p><b>Choisis ton forfait Airtel :</b></p>";
-html+="<button onclick=\"choisirForfait(7,'7$ = 9 GB - 7 jours')\">7$ = 9 GB - 7 jours</button>";
-html+="<button onclick=\"choisirForfait(5,'5$ = 3.5 GB - 7 jours')\">5$ = 3.5 GB - 7 jours</button>";
-html+="<button onclick=\"choisirForfait(1,'1$ = 2.2 GB - 24H')\">1$ = 2.2 GB - 24H</button>";
-html+="<button onclick=\"choisirForfait(2,'2$ = 1.25 GB - 7 jours')\">2$ = 1.25 GB - 7 jours</button>";
-html+="<button onclick=\"choisirForfait(0.2,'0.2$ = 120 MB - 3 jours')\">0.2$ = 120 MB - 3 jours</button>";
-html+="<button onclick=\"choisirForfait(1,'1$ = 600 MB - 7 jours')\">1$ = 600 MB - 7 jours</button>";
-html+="<button onclick=\"choisirForfait(0.5,'0.5$ = 300 MB - 3 jours')\">0.5$ = 300 MB - 3 jours</button>";
-}
-if(nom=="Africell"){
-html="<p><b>Choisis ton forfait Africell :</b></p>";
-html+='<button onclick="choisirForfait(1, \'Africell 600Mo - 7J\')" style="margin:5px;padding:10px;">Africell 600Mo - 1$</button>';
-html+='<button onclick="choisirForfait(1.2, \'Africell 2.4Go - 2J\')" style="margin:5px;padding:10px;">Africell 2.4Go - 1.20$</button>';
-html+='<button onclick="choisirForfait(5, \'Africell 7Go - 7J\')" style="margin:5px;padding:10px;">Africell 7Go - 5$</button>';
-html+='<button onclick="choisirForfait(10, \'Africell 20Go - 30J\')" style="margin:5px;padding:10px;">Africell 20Go - 10$</button>';
-html+='<button onclick="choisirForfait(20, \'Africell 45Go - 30J\')" style="margin:5px;padding:10px;">Africell 45Go - 20$</button>';
-html+='<button onclick="choisirForfait(50, \'Africell 118Go - 30J\')" style="margin:5px;padding:10px;">Africell 118Go - 50$</button>';
-html+='<button onclick="choisirForfait(100, \'Africell 280Go - 30J\')" style="margin:5px;padding:10px;">Africell 280Go - 100$</button>';
-} 
-if(nom=="Canal+"){
-html="<p><b>Canal+ - Choisis ton bouquet</b></p><button onclick=\"choisirBouquet(10)\">ACCESS - 10 $</button><br><button onclick=\"choisirBouquet(20)\">ÉVASION - 20 $</button><br><button onclick=\"choisirBouquet(30)\">ACCESS+ - 30 $</button><br><button onclick=\"choisirBouquet(40)\">ÉVASION+ - 40 $</button><br><button onclick=\"choisirBouquet(50)\">TOUT CANAL+ - 50 $</button>";
-}
-
-if(nom=="StarTimes"){
-html="<p><b>StarTimes - Choisis ton bouquet</b></p><button onclick=\"choisirBouquet(5)\">BASIC - 5 $</button><br><button onclick=\"choisirBouquet(10)\">CLASSIC - 10 $</button><br><button onclick=\"choisirBouquet(15)\">SMART - 15 $</button><br><button onclick=\"choisirBouquet(20)\">SUPER - 20 $</button><br><button onclick=\"choisirBouquet(25)\">MAX - 25 $</button>";
-}
-if(nom=="SNEL"){
-html="<p><b>SNEL - Bientôt disponible</b></p><p>Nos offres SNEL arrivent très bientôt sur PiPay. Restez connectés !</p>";
-}
-if(nom=="REGIDESO"){
-html="<p><b>REGIDESO - Bientôt disponible</b></p><p>Nos offres REGIDESO arrivent très bientôt sur PiPay. Restez connectés !</p>";
-}  
-document.getElementById("forfaits").innerHTML=html;
-}
-document.getElementById("forfaits").addEventListener("click",function(e){
-if(e.target.tagName=="BUTTON"){
-let tous=document.querySelectorAll("#forfaits button");
-tous.forEach(b=>{b.style.background="white";b.style.color="black";});
-e.target.style.background="#7c3aed";e.target.style.color="white";
-}
-});
-function choisir(btn,nom){serviceChoisi=nom; afficherForfaits(nom); document.querySelectorAll('.service button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('status').innerText="Service: "+nom;}
-const Pi=window.Pi;
-if(Pi){Pi.init({version:"2.0",sandbox:false});}
-async function payer(){
-const montant=document.getElementById('montant').value;
-const numero=document.getElementById('numero').value;
-const status=document.getElementById('status');
-if(!Pi){status.innerText="Ouvre cette page dans Pi Browser, pas Chrome.";alert("Ouvre dans Pi Browser pour payer avec Pi");return;}
-if(!montant||montant<=0){status.innerText="Mets un montant valide";return;}
-status.innerText="Connexion à Pi... patiente...";
-try{
-const auth=await Pi.authenticate(['username','payments'],function(p){});
-status.innerText="Mbote "+auth.user.username+"! Ouverture du Wallet...";
-await Pi.createPayment({amount:parseFloat(montant),memo:"Mama Lipa - "+serviceChoisi+" - "+numero,metadata:{service:serviceChoisi,numero:numero}},{
-onReadyForServerApproval: async function(paymentId){ status.innerText="En attente... ID: "+paymentId; await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({paymentId: paymentId})}); },
-onReadyForServerCompletion: async function(paymentId,txid){ await fetch('/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({paymentId: paymentId, txid: txid})});  status.innerHTML="Paiement réussi! Merci! Tx: "+txid+"<br><br><div style='text-align:center; padding:15px; background:#F3E8FF; border-radius:15px; border:1px solid #A855F7;'><p style='font-size:20px;'>🎉 Merci !</p><p>Ton forfait est activé.</p><p style='color:#7C3AED;'><b>Mama Lipa te remercie. 💜</b></p></div>"; alert("Paiement Mama Lipa réussi!"); },
-onCancel:function(paymentId){status.innerText="Paiement annulé";},
-onError:function(error,payment){status.innerText="Erreur: "+error;alert("Erreur: "+JSON.stringify(error));}
-});
-}catch(e){status.innerText="Erreur: "+e.message;alert("Erreur Pi: "+e.message);}
+function deconnexion(){
+  document.querySelectorAll('.page-section').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById('bottomNav').style.display='none';
+  document.getElementById('accueilPage').style.display='block';
 }
 </script>
-<style>
-.bottom-nav{position:fixed;left:0;right:0;bottom:0px;background:white;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #eee;z-index:99999;box-shadow:0 -2px 10px rgba(0,0,0,0.05)}
-.bottom-nav button{border:none;background:none;font-size:13px;color:#666;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-.bottom-nav button.active{color:#7c3aed;font-weight:bold}
-.bottom-nav span{font-size:20px}
-body{padding-bottom:130px !important}
-.pi-browser .bottom-nav{bottom:55px !important;}  
-.popup-bg{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
-.popup-bg.show{display:flex}
-.popup{background:white;border-radius:20px;padding:24px;text-align:center;max-width:320px;width:100%}
-.popup button{background:#7c3aed;color:white;border:none;padding:10px 20px;border-radius:20px;margin-top:14px;cursor:pointer}
-</style>
-<!-- PAGES HISTORIQUE / PORTEFEUILLE / PROFIL -->
-</div>
-<div id="page-historique" class="page-section" style="display:none; padding:16px;">
-  <h2>📜 Historique</h2>
-  <div style="background:#f8f9fa; padding:12px; border-radius:12px; text-align:left; margin-top:10px;">
-  <p style="margin:0; font-weight:bold;">Achat Forfait Internet - Orange 📱</p>
-  <p style="margin:2px 0; color:#666; font-size:13px;">02 Déc 2026 • 14:32</p>
-  <p style="margin:2px 0; font-weight:bold; color:#e60000;">- 0,5 Pi</p>
-  <p style="margin:2px 0; color:green; font-size:13px;">✅ Réussi</p>
-</div>
-  <div style="background:#f3e8ff; padding:14px; border-radius:14px;">
-    <b>Bienvenue dans ton Historique !</b><br>
-    Ici tu verras tous tes paiements Vodacom, Orange, Airtel, Canal+, SNEL...
-  </div>
-</div>
-
-<div id="page-portefeuille" class="page-section" style="display:none; padding:16px;">
-  <h2>👛 Portefeuille</h2>
-  <div style="background:linear-gradient(135deg,#7c3aed,#a855f7); color:white; padding:20px; border-radius:18px;">
-    <small>Solde Pi</small><br>
-    <b style="font-size:28px;">0,00 Pi</b><br>
-    <small>Mama Lipa • Congo Kinshasa</small>
-  </div>
-  <p style="margin-top:14px;">Ton solde Pi apparaîtra ici quand tu connecteras ton wallet Pi.</p>
-</div>
-
-<div id="page-profil" class="page-section" style="display:none; padding:16px;">
-  <h2>👤 Profil</h2>
-  <div style="background:#fff; border:1px solid #eee; padding:16px; border-radius:16px;">
-    <b>Utilisateur Mama Lipa</b><br>
-    Kinshasa, Congo 🇨🇩<br><br>
-    📱 Numéro : Non renseigné<br>
-    💜 Membre depuis : Décembre 2026
-</div>
-<button onclick="logout()" style="width:100%;padding:14px;border:none;border-radius:12px;background:#f3f4f6;color:#dc2626;font-weight:700;font-size:15px;cursor:pointer;margin-top:16px;">Déconnexion</button> 
-</div>
-
-<div class="bottom-nav" id="bottomNav" style="display:none">
-  <button class="active" onclick="goHome(this)">🏠<br>Accueil</button>
-  <button onclick="showSection(this,'page-historique')">🕒<br>Historique</button>
-  <button onclick="showSection(this,'page-portefeuille')">👛<br>Portefeuille</button>
-  <button onclick="showSection(this,'page-profil')">👤<br>Profil</button>
-
-</div>
-
-<div class="popup-bg" id="popup" onclick="closePopup()">
-  <div class="popup" onclick="event.stopPropagation()">
-    <div style="font-size:36px">💜</div>
-    <h3 id="popup-title" style="margin:10px 0 6px">Historique</h3>
-    <p style="color:#666;font-size:14px;margin:0">Cette section est en cours de finalisation.<br>Elle arrive très vite dans Mama Lipa !</p>
-    <button onclick="closePopup()">D'accord</button>
-  </div>
-</div>
- <script>
-
- function logout(){
-  const popup = document.getElementById('logoutPopup');
-  if(popup) popup.style.display = 'flex';
-}
-
-function showSection(btn, pageId){
-  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
-  document.getElementById(pageId).style.display='block';
- document.querySelector('.container').style.display='none';
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-function goHome(btn){
-document.getElementById('accueilPage').style.display='none';
-document.getElementById('homePage').style.display='block';
-document.getElementById('bottomNav').style.display='flex';
-window.scrollTo(0,0);
-
-}
-</script>
-<script>
-if(navigator.userAgent.includes("PiBrowser")){
-  document.body.classList.add("pi-browser");
-}
-</script>  
 </body>
 </html>
