@@ -323,6 +323,7 @@ function goHome(btn){
 document.getElementById('accueilPage').style.display='none';
 document.getElementById('homePage').style.display='block';
 document.getElementById('bottomNav').style.display='flex';
+ document.querySelectorAll('.app-section').forEach(s=>s.classList.remove('active'));
 window.scrollTo(0,0);
 }
 
