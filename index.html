@@ -332,7 +332,7 @@ var a=document.getElementById('accueilPage'); if(a) a.style.display='none';
 function confirmLogout(){
   sessionStorage.removeItem('currentUser');
   sessionStorage.removeItem('isAdmin');
-  var pages=document.querySelectorAll('[id$="Page"]');
+  var pages=document.querySelectorAll('[[id$="Page"], [id^="page-"], .page-section);
   for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
   var c=document.querySelector('.container'); if(c) c.style.display='block';
   var l=document.getElementById('loginPage'); if(l) l.style.display='flex';
