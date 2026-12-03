@@ -305,6 +305,7 @@ body{padding-bottom:130px !important}
     <button onclick="closePopup()">D'accord</button>
   </div>
 </div>
+ <script>
 
  function logout(){
   const popup = document.getElementById('logoutPopup');
@@ -324,15 +325,7 @@ document.getElementById('accueilPage').style.display='none';
 document.getElementById('homePage').style.display='block';
 document.getElementById('bottomNav').style.display='flex';
 window.scrollTo(0,0);
-}
 
- 
-
-
-function closePopup(){
-  document.getElementById('popup').classList.remove('show');
-  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
-  document.querySelector('.bottom-nav button').classList.add('active');
 }
 </script>
 <script>
