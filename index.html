@@ -331,7 +331,7 @@ function goHome(btn){
   if(btn) btn.classList.add('active');
   window.scrollTo(0,0);
 }
-function logout(){
+function confirmLogout(){
   document.getElementById('homePage').style.display='none';
   document.getElementById('bottomNav').style.display='none';
   document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
