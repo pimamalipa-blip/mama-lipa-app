@@ -334,7 +334,7 @@ function confirmLogout(){
   document.getElementById('homePage').style.display='none';
   document.getElementById('bottomNav').style.display='none';
   document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
-  document.querySelector('.container').style.display='none';
+  document.querySelector('.container').style.display='block';
   var a=document.getElementById('accueilPage'); if(a) a.style.display='none';
   var l=document.getElementById('loginPage'); if(l) l.style.display='flex';
   window.scrollTo(0,0);
