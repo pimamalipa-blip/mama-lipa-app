@@ -307,10 +307,9 @@ body{padding-bottom:130px !important}
 </div>
 <script>
  function logout(){
-  const popup = document.getElementById('logoutPopup');
-  if(popup) popup.style.display = 'flex';
+  confirmLogout();
 }
-
+ 
 function showSection(btn, pageId){
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
