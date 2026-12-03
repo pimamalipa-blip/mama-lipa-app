@@ -328,7 +328,9 @@ var a=document.getElementById('accueilPage'); if(a) a.style.display='none';
   document.querySelector('.container').style.display='block';
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
+ 
   window.scrollTo(0,0);
+ }
 function confirmLogout(){
   sessionStorage.removeItem('currentUser');
   sessionStorage.removeItem('isAdmin');
