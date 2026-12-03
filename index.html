@@ -19,13 +19,35 @@ input{width:90%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10p
 </style>
 </head>
 <body>
-<div class="card page-section" id="homePage">
+ <!-- ===== PAGE D'ACCUEIL - A COLLER LIGNE 22 ===== -->
+<div id="accueilPage" style="max-width:400px; margin:0 auto; padding:30px 20px; text-align:center; font-family:sans-serif; background:#fff; min-height:100vh;">
+  <img src="logo.png" style="width:130px; height:auto;" alt="Mama Lipa" />
+  <h1 style="color:#7C3AED; margin:5px 0;">Mama Lipa</h1>
+  <p style="color:#666; margin:0;">Payez tout, en Pi. Sans stress.</p>
+  <p style="font-size:13px; color:#888;">Vodacom • Airtel • Canal+ • DStv • Électricité</p>
+  <button onclick="entrerApp()" style="width:100%; padding:16px; background:#7C3AED; color:white; border:none; border-radius:14px; font-size:17px; font-weight:bold; margin-top:25px; cursor:pointer;">Tester l'app →</button>
+  <p style="font-size:12px; color:#999;">Accès rapide, sans compte - pour tester</p>
+  <div style="margin:15px 0; color:#ccc;">— ou —</div>
+  <button onclick="entrerApp()" style="width:100%; padding:13px; background:#FFC107; color:#000; border:none; border-radius:14px; font-size:15px; font-weight:bold; cursor:pointer;">Se connecter avec Pi</button>
+  <button onclick="alert('Bientôt. Clique sur Tester l\'app')" style="width:100%; padding:13px; background:white; color:#7C3AED; border:1px solid #7C3AED; border-radius:14px; font-size:15px; margin-top:10px; cursor:pointer;">Créer un compte</button>
+  <p style="font-size:12px; color:#aaa; margin-top:25px;">Fait avec 💜 à Kinshasa pour les mamans</p>
+</div>
+ <script>
+function entrerApp(){
+  document.getElementById('accueilPage').style.display='none';
+  document.getElementById('homePage').style.display='block';
+  window.scrollTo(0,0);
+}
+</script>
+
+<!-- ===== FIN PAGE D'ACCUEIL ===== -->
+<div class="card page-section" id="homePage" style="display:none;">
 <h1>Mama Lipa</h1>
 <p>Paiement Pi pour Congo Kinshasa</p>
 <p>Choisis ton service:</p>
 <div class="service">
 <button onclick="choisir(this,'Vodacom')" style="background:white;border:1px solid #eee;border-radius:12px;padding:10px;height:70px;">
-<img src="https://www.kindpng.com/picc/m/164-1647246_vodacom-logo-vodacom-logo-png-transparent-png.png" style="width:100%;height:100%;object-fit:contain;">
+<div class="card page-section" id="homePage">
 </button>
 
 <button onclick="choisir(this,'Orange')" style="background:white;border:1px solid #eee;border-radius:12px;padding:10px;height:70px;">
