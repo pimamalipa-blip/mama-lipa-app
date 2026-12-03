@@ -307,7 +307,6 @@ body{padding-bottom:130px !important}
 </div>
 <script>
  function logout(){
-  alert('test deconnexion');
   confirmLogout();
 }
  
@@ -330,17 +329,17 @@ var a=document.getElementById('accueilPage'); if(a) a.style.display='none';
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   window.scrollTo(0,0);
-}
 function confirmLogout(){
   sessionStorage.removeItem('currentUser');
   sessionStorage.removeItem('isAdmin');
-  var h=document.getElementById('homePage'); if(h) h.style.display='none';
+  var pages=document.querySelectorAll('[id$="Page"]');
+  for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
   var c=document.querySelector('.container'); if(c) c.style.display='block';
-  var a=document.getElementById('accueilPage'); if(a) a.style.display='none';
   var l=document.getElementById('loginPage'); if(l) l.style.display='flex';
   var b=document.getElementById('bottomNav'); if(b) b.style.display='none';
   var d=document.getElementById('profileDropdown'); if(d) d.style.display='none';
   window.scrollTo(0,0);
+}
 }
 
  
