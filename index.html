@@ -291,9 +291,9 @@ body{padding-bottom:130px !important}
 
 <div class="bottom-nav" id="bottomNav" style="display:none">
   <button class="active" onclick="goHome(this)">🏠<br>Accueil</button>
-  <button onclick="showSection(this,'page-historique')">🕒<br>Historique</button>
-  <button onclick="showSection(this,'page-portefeuille')">👛<br>Portefeuille</button>
-  <button onclick="showSection(this,'page-profil')">👤<br>Profil</button>
+  <button onclick="showSection('page-historique',this)">🕒<br>Historique</button>
+<button onclick="showSection('page-portefeuille',this)">👛<br>Portefeuille</button>  
+<button onclick="showSection('page-profil',this)">👤<br>Profil</button>  
 
 </div>
 
@@ -328,24 +328,22 @@ var a=document.getElementById('accueilPage'); if(a) a.style.display='none';
   document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
   document.getElementById('homePage').style.display='block';
   document.getElementById('bottomNav').style.display='flex';
-  document.querySelector('.container').style.display='block';
+  
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
  
   window.scrollTo(0,0);
  }
 function confirmLogout(){
+
   sessionStorage.removeItem('currentUser');
   sessionStorage.removeItem('isAdmin');
-  var pages=document.querySelectorAll('[[id$="Page"], [id^="page-"], .page-section);
-  for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
-  var c=document.querySelector('.container'); if(c) c.style.display='block';
-  var l=document.getElementById('loginPage'); if(l) l.style.display='flex';
+  document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
+  document.getElementById('homePage').style.display='none';
   var b=document.getElementById('bottomNav'); if(b) b.style.display='none';
-  var d=document.getElementById('profileDropdown'); if(d) d.style.display='none';
+  var a=document.getElementById('accueilPage'); if(a) a.style.display='block';
   window.scrollTo(0,0);
-}
-}
+}  
 
  
 
