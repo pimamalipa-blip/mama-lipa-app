@@ -28,12 +28,22 @@ input{width:90%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10p
   <button onclick="entrerApp()" style="width:100%; padding:16px; background:#7C3AED; color:white; border:none; border-radius:14px; font-size:17px; font-weight:bold; margin-top:25px; cursor:pointer;">Tester l'app →</button>
   <p style="font-size:12px; color:#999;">Accès rapide, sans compte - pour tester</p>
   <div style="margin:15px 0; color:#ccc;">— ou —</div>
-  <button onclick="entrerApp()" style="width:100%; padding:13px; background:#FFC107; color:#000; border:none; border-radius:14px; font-size:15px; font-weight:bold; cursor:pointer;">Se connecter avec Pi</button>
+  <button onclick="connexionPi()" style="width:100%; padding:13px; background:#FFC107; color:#000; border:none; border-radius:14px; font-size:15px; font-weight:bold; cursor:pointer;">Se connecter avec Pi</button>
   
   <p style="font-size:12px; color:#aaa; margin-top:25px;">Fait avec 💜 pour tous</p>
 </div>
  <script>
-function entrerApp(){
+function connexionPi(){
+  Pi.init({version: "2.0"});
+  Pi.authenticate(['username','payments']).then(function(auth){
+    localStorage.setItem('pi_user', auth.user.username);
+    localStorage.setItem('pi_uid', auth.user.uid);
+    entrerApp();
+  }).catch(function(err){
+    alert('Connexion Pi annulée ou échouée');
+  });
+}
+  function entrerApp(){
   document.getElementById('accueilPage').style.display='none';
   document.getElementById('homePage').style.display='block';
  document.getElementById('bottomNav').style.display='flex';
