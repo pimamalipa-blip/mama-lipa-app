@@ -256,16 +256,9 @@ body{padding-bottom:130px !important}
 </div>
 <div id="page-historique" class="page-section" style="display:none; padding:16px;">
   <h2>📜 Historique</h2>
-  <div style="background:#f8f9fa; padding:12px; border-radius:12px; text-align:left; margin-top:10px;">
-  <p style="margin:0; font-weight:bold;">Achat Forfait Internet - Orange 📱</p>
-  <p style="margin:2px 0; color:#666; font-size:13px;">02 Déc 2026 • 14:32</p>
-  <p style="margin:2px 0; font-weight:bold; color:#e60000;">- 0,5 Pi</p>
-  <p style="margin:2px 0; color:green; font-size:13px;">✅ Réussi</p>
+  <div id="historyList" style="display:flex;flex-direction:column;gap:6px;margin-top:10px;"></div>
+  <p id="historyEmpty" style="text-align:center;color:#888;font-size:13px;margin-top:15px;">Aucune transaction pour le moment.</p>
 </div>
-  <div style="background:#f3e8ff; padding:14px; border-radius:14px;">
-    <b>Bienvenue dans ton Historique !</b><br>
-    Ici tu verras tous tes paiements Vodacom, Orange, Airtel, Canal+, SNEL...
-  </div>
 </div>
 
 <div id="page-portefeuille" class="page-section" style="display:none; padding:16px;">
@@ -348,7 +341,19 @@ function confirmLogout(){
  
 
 
-function closePopup(){
+function addHistory(type, montant, detail){
+  let h = JSON.parse(localStorage.getItem('lia_history') || '[]');
+  h.unshift({date:new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}), type:type, montant:montant, detail:detail});
+  localStorage.setItem('lia_history', JSON.stringify(h));
+  renderHistory();
+}
+function renderHistory(){
+  let h = JSON.parse(localStorage.getItem('lia_history') || '[]');
+  let list = document.getElementById('historyList');
+  if(!list) return;
+  document.getElementById('historyEmpty').style.display = h.length ? 'none' : 'block';
+  list.innerHTML = h.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;background:#F8F7FF;padding:8px 10px;border-radius:10px;font-size:12px;"><span><b>${x.type}</b> <span style="color:#888;">• ${x.detail}</span></span><span style="text-align:right;white-space:nowrap;"><b>${x.montant}</b><br><span style="color:#888;font-size:10px;">${x.date}</span></span></div>`).join('');
+}function closePopup(){
   document.getElementById('popup').classList.remove('show');
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
   document.querySelector('.bottom-nav button').classList.add('active');
