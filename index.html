@@ -310,13 +310,13 @@ body{padding-bottom:130px !important}
   confirmLogout();
 }
  
-function showSection(btn, pageId){
-  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.page-section').forEach(p=>p.style.display='none');
-  document.getElementById(pageId).style.display='block';
- document.querySelector('.container').style.display='none';
-  window.scrollTo({top:0, behavior:'smooth'});
+function showSection(id, btn){
+    document.querySelectorAll('.page-section').forEach(s=>s.style.display='none');
+    document.getElementById('homePage').style.display='none';
+    document.getElementById(id).style.display='block';
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    window.scrollTo(0,0);
 }
 function goHome(btn){
 var a=document.getElementById('accueilPage'); if(a) a.style.display='none';
