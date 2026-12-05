@@ -406,10 +406,59 @@ if(navigator.userAgent.includes("PiBrowser")){
 }
 </script>  
 <script>
+const translations = {
+  "en": {
+    "Gagnez, Transférez, Payez en Pi": "Earn, Transfer, Pay in Pi",
+    "Tester l'app": "Test the app",
+    "Se connecter avec Pi": "Login with Pi",
+    "Bienvenue sur Mama Lipa": "Welcome to Mama Lipa",
+    "Votre portefeuille Pi": "Your Pi Wallet",
+    "Solde disponible": "Available Balance",
+    "Recharger": "Top Up",
+    "Envoyer": "Send",
+    "Historique": "History",
+    "Retirer": "Withdraw",
+    "Retrait": "Withdraw",
+    "Continuer": "Continue",
+    "Montant": "Amount",
+    "Numéro de téléphone": "Phone number",
+    "Confirmer": "Confirm"
+  },
+  "ln": {
+    "Gagnez, Transférez, Payez en Pi": "Zwua, Tinda, Futela na Pi",
+    "Tester l'app": "Meka appli",
+    "Se connecter avec Pi": "Kota na Pi",
+    "Bienvenue sur Mama Lipa": "Boyei na Mama Lipa",
+    "Votre portefeuille Pi": "Bourse na yo ya Pi",
+    "Solde disponible": "Mbongo oyo etiki",
+    "Recharger": "Tondisa",
+    "Envoyer": "Tinda",
+    "Historique": "Makambo ya kala",
+    "Retirer": "Bimisa",
+    "Retrait": "Kobimisa",
+    "Continuer": "Koba",
+    "Montant": "Mbongo",
+    "Numéro de téléphone": "Nimero ya telefone",
+    "Confirmer": "Ndima"
+  }
+};
+
 function setLang(lang){
-  if(lang==='en'){ alert('English mode ON for jury'); }
-  if(lang==='fr'){ alert('Mode Français'); }
-  if(lang==='ln'){ alert('Mode Lingala'); }
+  if(lang === 'fr'){
+    document.querySelectorAll('[data-original]').forEach(el => {
+      el.textContent = el.dataset.original;
+    });
+    return;
+  }
+  document.querySelectorAll('h1, h2, h3, p, button, a, span, label, div').forEach(el => {
+    if(el.children.length === 0){
+      let txt = el.textContent.trim();
+      if(!el.dataset.original) el.dataset.original = txt;
+      if(translations[lang] && translations[lang][el.dataset.original]){
+        el.textContent = translations[lang][el.dataset.original];
+      }
+    }
+  });
 }
 </script>
 </body>
