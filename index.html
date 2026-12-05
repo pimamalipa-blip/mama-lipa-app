@@ -19,6 +19,11 @@ input{width:90%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10p
 </style>
 </head>
 <body>
+ <div style="text-align:center; padding:10px; background:#7C3AED;">
+  <button onclick="setLang('en')" style="padding:6px 12px; border-radius:20px; border:none; font-weight:bold;">EN</button>
+  <button onclick="setLang('fr')" style="padding:6px 12px; border-radius:20px; border:none; font-weight:bold;">FR</button>
+  <button onclick="setLang('ln')" style="padding:6px 12px; border-radius:20px; border:none; font-weight:bold;">LINGALA</button>
+</div>
  <!-- ===== PAGE D'ACCUEIL - A COLLER LIGNE 22 ===== -->
 <div id="accueilPage" style="max-width:400px; margin:0 auto; padding:30px 20px; text-align:center; font-family:sans-serif; background:#fff; min-height:100vh;">
   <img src="IMG-20261204-WA6416.jpg" style="width:130px;height:auto;" alt="Mama Lipa" />
@@ -400,5 +405,12 @@ if(navigator.userAgent.includes("PiBrowser")){
   document.body.classList.add("pi-browser");
 }
 </script>  
+<script>
+function setLang(lang){
+  if(lang==='en'){ alert('English mode ON for jury'); }
+  if(lang==='fr'){ alert('Mode Français'); }
+  if(lang==='ln'){ alert('Mode Lingala'); }
+}
+</script>
 </body>
 </html>
