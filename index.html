@@ -451,25 +451,28 @@ function setLang(lang){
     });
     return;
   }
-  document.querySelectorAll('h1, h2, h3, p, button, a, span, label, div').forEach(el => {
-    if(el.children.length === 0){
-      let txt = el.textContent.trim();
-      if(!el.dataset.original) el.dataset.original = txt;
-      let orig = el.dataset.original;
-      for(let key in translations[lang]){
-        if(orig.includes(key)){
-          el.textContent = orig.replace(key, translations[lang][key]);
-          break;
-        }
+  // Traduit tous les textes, même ceux avec emoji
+  let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while(node = walker.nextNode()){
+    let txt = node.nodeValue.trim();
+    if(!txt) continue;
+    if(!node.parentElement.dataset.original) node.parentElement.dataset.original = txt;
+    let orig = node.parentElement.dataset.original;
+    // Si le parent a déjà été traduit, on reprend l'original
+    if(node.nodeValue.trim() !== orig && node.parentElement.dataset.translated) {
+      node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), orig);
+      txt = orig;
+    }
+    for(let key in translations[lang]){
+      if(orig.includes(key)){
+        node.nodeValue = node.nodeValue.replace(key, translations[lang][key]);
+        node.parentElement.dataset.translated = "1";
+        break;
       }
     }
-  });
+  }
 }
-
-window.addEventListener('load', () => {
-  let saved = localStorage.getItem('mama_lang');
-  if(saved && saved !== 'fr') setTimeout(() => setLang(saved), 300);
-});
  // Re-appliquer la langue à chaque changement de page
 document.querySelectorAll('button, a').forEach(btn => {
   btn.addEventListener('click', () => {
