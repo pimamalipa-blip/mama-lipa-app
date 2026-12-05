@@ -470,6 +470,15 @@ window.addEventListener('load', () => {
   let saved = localStorage.getItem('mama_lang');
   if(saved && saved !== 'fr') setTimeout(() => setLang(saved), 300);
 });
+ // Re-appliquer la langue à chaque changement de page
+document.querySelectorAll('button, a').forEach(btn => {
+  btn.addEventListener('click', () => {
+    setTimeout(() => {
+      let saved = localStorage.getItem('mama_lang');
+      if(saved && saved !== 'fr') setLang(saved);
+    }, 100);
+  });
+});
 </script>
 </body>
 </html>
