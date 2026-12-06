@@ -337,6 +337,7 @@ function sauvegarderWallet(){
   if(w.length > 10){
     localStorage.setItem('pi_wallet', w);
     afficherProfil();
+   setTimeout(afficherProfil, 300);
     alert('Wallet enregistré ! Comme sur ta photo : ' + w.slice(0,6) + '...' + w.slice(-4));
   } else {
     alert('Adresse trop courte');
@@ -468,6 +469,8 @@ if(document.getElementById('numero')) document.getElementById('numero').placehol
   while(node = walker.nextNode()){
     let txt = node.nodeValue.trim();
     if(!txt) continue;
+   if(node.parentElement && node.parentElement.id === 'profilWallet') continue;
+if(node.parentElement && node.parentElement.id === 'profilUsername') continue;
     if(!node.parentElement.dataset.original) node.parentElement.dataset.original = txt;
     let orig = node.parentElement.dataset.original;
     // Si le parent a déjà été traduit, on reprend l'original
