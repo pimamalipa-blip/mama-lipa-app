@@ -170,62 +170,70 @@ document.getElementById('montant').value = montantPi.toFixed(2);
 }
 
 function afficherForfaits(nom){
+let isEn = localStorage.getItem('mama_lang') === 'en';
+let T = isEn ? 'Choose your' : 'Choisis ton forfait';
+let J = isEn ? 'days' : 'jours';
+let J2 = isEn ? 'day' : 'jour';
+let B = isEn ? 'Choose your bouquet' : 'Choisis ton bouquet';
+let Bientot = isEn ? 'Coming soon' : 'Bientôt disponible';
+let Restez = isEn ? 'Our offers are coming very soon on Mama Lipa. Stay tuned !' : 'Nos offres arrivent très bientôt sur Mama Lipa. Restez connectés !';
 let html="";
 if(nom=="Vodacom"){
-html="<p><b>Choisis ton forfait Vodacom :</b></p>";
-html+='<button onclick="choisirForfait(1,\'1$ = 1,5 GB - 24h\')">1$ = 1,5 GB - 24h</button>';
+html="<p><b>"+T+" Vodacom :</b></p>";
+html+='<button onclick="choisirForfait(1,\'1$ = 1,5 GB - 24h\')">1$ = 1.5 GB - 24h</button>';
 html+='<button onclick="choisirForfait(1,\'1$ = 1 GB - 48h\')">1$ = 1 GB - 48h</button>';
-html+='<button onclick="choisirForfait(2,\'2$ = 2,5 GB - 48h\')">2$ = 2,5 GB - 48h</button>';
-html+='<button onclick="choisirForfait(5,\'5$ = 3,2 GB - 7 jours\')">5$ = 3,2 GB - 7 jours</button>';
-html+='<button onclick="choisirForfait(10,\'10$ = 14 GB - 7 jours\')">10$ = 14 GB - 7 jours</button>';
-html+='<button onclick="choisirForfait(1,\'1$ = 5 GB - Nuit\')">1$ = 5 GB - Nuit</button>';
+html+='<button onclick="choisirForfait(2,\'2$ = 2,5 GB - 48h\')">2$ = 2.5 GB - 48h</button>';
+html+='<button onclick="choisirForfait(5,\'5$ = 3,2 GB - 7 '+J+'\')">5$ = 3.2 GB - 7 '+J+'</button>';
+html+='<button onclick="choisirForfait(10,\'10$ = 14 GB - 7 '+J+'\')">10$ = 14 GB - 7 '+J+'</button>';
+html+='<button onclick="choisirForfait(1,\'1$ = 5 GB - Night\')">1$ = 5 GB - Night</button>';
 }
 if(nom=="Orange"){
-html="<p><b>Choisis ton forfait Orange :</b></p>";
-html+='<button onclick="choisirForfait(2,\'2$ = 5 Go - 72H\')">2$ = 5 Go - 72H</button>';
-html+='<button onclick="choisirForfait(1.5,\'1.50$ = 4 Go - 48H\')">1.50$ = 4 Go - 48H</button>';
-html+='<button onclick="choisirForfait(1.2,\'1.20$ = 3 Go - 48H\')">1.20$ = 3 Go - 48H</button>';
-html+='<button onclick="choisirForfait(1,\'1$ = 2,5 Go - 24H\')">1$ = 2,5 Go - 24H</button>';
-html+='<button onclick="choisirForfait(0.5,\'0.50$ = 1 Go - Jour J\')">0.50$ = 1 Go - Jour J</button>';
-html+='<button onclick="choisirForfait(0.2,\'0.20$ = 120 Mo - 3jrs\')">0.20$ = 120 Mo - 3jrs</button>';
-html+='<button onclick="choisirForfait(0.3,\'0.30$ = 200 Mo - 3jrs\')">0.30$ = 200 Mo - 3jrs</button>';
-html+='<button onclick="choisirForfait(0.5,\'0.50$ = 350 Mo - 3jrs\')">0.50$ = 350 Mo - 3jrs</button>';
+html="<p><b>"+T+" Orange :</b></p>";
+html+='<button onclick="choisirForfait(2,\'2$ = 5 GB - 72H\')">2$ = 5 GB - 72H</button>';
+html+='<button onclick="choisirForfait(1.5,\'1.50$ = 4 GB - 48H\')">1.50$ = 4 GB - 48H</button>';
+html+='<button onclick="choisirForfait(1.2,\'1.20$ = 3 GB - 48H\')">1.20$ = 3 GB - 48H</button>';
+html+='<button onclick="choisirForfait(1,\'1$ = 2,5 GB - 24H\')">1$ = 2.5 GB - 24H</button>';
+html+='<button onclick="choisirForfait(0.5,\'0.50$ = 1 GB - '+J2+'\')">0.50$ = 1 GB - '+J2+'</button>';
+html+='<button onclick="choisirForfait(0.2,\'0.20$ = 120 MB - 3 '+J+'\')">0.20$ = 120 MB - 3 '+J+'</button>';
+html+='<button onclick="choisirForfait(0.3,\'0.30$ = 200 MB - 3 '+J+'\')">0.30$ = 200 MB - 3 '+J+'</button>';
+html+='<button onclick="choisirForfait(0.5,\'0.50$ = 350 MB - 3 '+J+'\')">0.50$ = 350 MB - 3 '+J+'</button>';
 }
 if(nom=="Airtel"){
-html="<p><b>Choisis ton forfait Airtel :</b></p>";
-html+="<button onclick=\"choisirForfait(7,'7$ = 9 GB - 7 jours')\">7$ = 9 GB - 7 jours</button>";
-html+="<button onclick=\"choisirForfait(5,'5$ = 3.5 GB - 7 jours')\">5$ = 3.5 GB - 7 jours</button>";
+html="<p><b>"+T+" Airtel :</b></p>";
+html+="<button onclick=\"choisirForfait(7,'7$ = 9 GB - 7 "+J+"')\">7$ = 9 GB - 7 "+J+"</button>";
+html+="<button onclick=\"choisirForfait(5,'5$ = 3.5 GB - 7 "+J+"')\">5$ = 3.5 GB - 7 "+J+"</button>";
 html+="<button onclick=\"choisirForfait(1,'1$ = 2.2 GB - 24H')\">1$ = 2.2 GB - 24H</button>";
-html+="<button onclick=\"choisirForfait(2,'2$ = 1.25 GB - 7 jours')\">2$ = 1.25 GB - 7 jours</button>";
-html+="<button onclick=\"choisirForfait(0.2,'0.2$ = 120 MB - 3 jours')\">0.2$ = 120 MB - 3 jours</button>";
-html+="<button onclick=\"choisirForfait(1,'1$ = 600 MB - 7 jours')\">1$ = 600 MB - 7 jours</button>";
-html+="<button onclick=\"choisirForfait(0.5,'0.5$ = 300 MB - 3 jours')\">0.5$ = 300 MB - 3 jours</button>";
+html+="<button onclick=\"choisirForfait(2,'2$ = 1.25 GB - 7 "+J+"')\">2$ = 1.25 GB - 7 "+J+"</button>";
+html+="<button onclick=\"choisirForfait(0.2,'0.2$ = 120 MB - 3 "+J+"')\">0.2$ = 120 MB - 3 "+J+"</button>";
+html+="<button onclick=\"choisirForfait(1,'1$ = 600 MB - 7 "+J+"')\">1$ = 600 MB - 7 "+J+"</button>";
+html+="<button onclick=\"choisirForfait(0.5,'0.5$ = 300 MB - 3 "+J+"')\">0.5$ = 300 MB - 3 "+J+"</button>";
 }
 if(nom=="Africell"){
-html="<p><b>Choisis ton forfait Africell :</b></p>";
-html+='<button onclick="choisirForfait(1, \'Africell 600Mo - 7J\')" style="margin:5px;padding:10px;">Africell 600Mo - 1$</button>';
-html+='<button onclick="choisirForfait(1.2, \'Africell 2.4Go - 2J\')" style="margin:5px;padding:10px;">Africell 2.4Go - 1.20$</button>';
-html+='<button onclick="choisirForfait(5, \'Africell 7Go - 7J\')" style="margin:5px;padding:10px;">Africell 7Go - 5$</button>';
-html+='<button onclick="choisirForfait(10, \'Africell 20Go - 30J\')" style="margin:5px;padding:10px;">Africell 20Go - 10$</button>';
-html+='<button onclick="choisirForfait(20, \'Africell 45Go - 30J\')" style="margin:5px;padding:10px;">Africell 45Go - 20$</button>';
-html+='<button onclick="choisirForfait(50, \'Africell 118Go - 30J\')" style="margin:5px;padding:10px;">Africell 118Go - 50$</button>';
-html+='<button onclick="choisirForfait(100, \'Africell 280Go - 30J\')" style="margin:5px;padding:10px;">Africell 280Go - 100$</button>';
+html="<p><b>"+T+" Africell :</b></p>";
+html+='<button onclick="choisirForfait(1, \'Africell 600MB - 7D\')">Africell 600MB - 1$</button>';
+html+='<button onclick="choisirForfait(1.2, \'Africell 2.4GB - 2D\')">Africell 2.4GB - 1.20$</button>';
+html+='<button onclick="choisirForfait(5, \'Africell 7GB - 7D\')">Africell 7GB - 5$</button>';
+html+='<button onclick="choisirForfait(10, \'Africell 20GB - 30D\')">Africell 20GB - 10$</button>';
+html+='<button onclick="choisirForfait(20, \'Africell 45GB - 30D\')">Africell 45GB - 20$</button>';
+html+='<button onclick="choisirForfait(50, \'Africell 118GB - 30D\')">Africell 118GB - 50$</button>';
+html+='<button onclick="choisirForfait(100, \'Africell 280GB - 30D\')">Africell 280GB - 100$</button>';
 } 
 if(nom=="Canal+"){
-html="<p><b>Canal+ - Choisis ton bouquet</b></p><button onclick=\"choisirBouquet(10)\">ACCESS - 10 $</button><br><button onclick=\"choisirBouquet(20)\">ÉVASION - 20 $</button><br><button onclick=\"choisirBouquet(30)\">ACCESS+ - 30 $</button><br><button onclick=\"choisirBouquet(40)\">ÉVASION+ - 40 $</button><br><button onclick=\"choisirBouquet(50)\">TOUT CANAL+ - 50 $</button>";
+html="<p><b>Canal+ - "+B+"</b></p><button onclick=\"choisirBouquet(10)\">ACCESS - 10 $</button><br><button onclick=\"choisirBouquet(20)\">EVASION - 20 $</button><br><button onclick=\"choisirBouquet(30)\">ACCESS+ - 30 $</button><br><button onclick=\"choisirBouquet(40)\">EVASION+ - 40 $</button><br><button onclick=\"choisirBouquet(50)\">"+(isEn ? 'ALL CANAL+ - 50 $' : 'TOUT CANAL+ - 50 $')+"</button>";
 }
-
 if(nom=="StarTimes"){
-html="<p><b>StarTimes - Choisis ton bouquet</b></p><button onclick=\"choisirBouquet(5)\">BASIC - 5 $</button><br><button onclick=\"choisirBouquet(10)\">CLASSIC - 10 $</button><br><button onclick=\"choisirBouquet(15)\">SMART - 15 $</button><br><button onclick=\"choisirBouquet(20)\">SUPER - 20 $</button><br><button onclick=\"choisirBouquet(25)\">MAX - 25 $</button>";
+html="<p><b>StarTimes - "+B+"</b></p><button onclick=\"choisirBouquet(5)\">BASIC - 5 $</button><br><button onclick=\"choisirBouquet(10)\">CLASSIC - 10 $</button><br><button onclick=\"choisirBouquet(15)\">SMART - 15 $</button><br><button onclick=\"choisirBouquet(20)\">SUPER - 20 $</button><br><button onclick=\"choisirBouquet(25)\">MAX - 25 $</button>";
 }
 if(nom=="SNEL"){
-html="<p><b>SNEL - Bientôt disponible</b></p><p>Nos offres SNEL arrivent très bientôt sur PiPay. Restez connectés !</p>";
+html="<p><b>SNEL - "+Bientot+"</b></p><p>"+Restez+"</p>";
 }
 if(nom=="REGIDESO"){
-html="<p><b>REGIDESO - Bientôt disponible</b></p><p>Nos offres REGIDESO arrivent très bientôt sur PiPay. Restez connectés !</p>";
+html="<p><b>REGIDESO - "+Bientot+"</b></p><p>"+Restez+"</p>";
 }  
 document.getElementById("forfaits").innerHTML=html;
 }
+
+
 document.getElementById("forfaits").addEventListener("click",function(e){
 if(e.target.tagName=="BUTTON"){
 let tous=document.querySelectorAll("#forfaits button");
