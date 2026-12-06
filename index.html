@@ -326,11 +326,18 @@ Kinshasa, Congo 🇨🇩<br><br>
   if(document.getElementById('profilUsername')) document.getElementById('profilUsername').textContent = u ? '@' + u : 'Utilisateur Mama Lipa';
   if(document.getElementById('profilWallet')) document.getElementById('profilWallet').textContent = court;
   if(document.getElementById('inputWallet')) {
+  if(w){
+    document.getElementById('inputWallet').style.display = 'none';
+  } else {
     document.getElementById('inputWallet').style.display = 'block';
-    if(w) document.getElementById('inputWallet').value = w;
+    document.getElementById('inputWallet').value = '';
   }
-  var btnW = document.querySelector('button[onclick*="sauvegarderWallet"]');
-  if(btnW) btnW.style.display = 'block';
+}
+var btnW = document.querySelector('button[onclick*="sauvegarderWallet"]');
+if(btnW) btnW.style.display = w ? 'none' : 'block';
+  337  if(btnW) btnW.style.display = w ? 'none' : 'block';
+338  }
+339  f
 }
 function sauvegarderWallet(){
   var w = document.getElementById('inputWallet').value.trim();
