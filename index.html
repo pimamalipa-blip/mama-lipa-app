@@ -322,25 +322,27 @@ Kinshasa, Congo 🇨🇩<br><br>
  function afficherProfil(){
   var u = localStorage.getItem('pi_user');
   var w = localStorage.getItem('pi_wallet');
+  var court = w ? w.slice(0,6) + '...' + w.slice(-4) : 'Pas encore enregistrée';
   if(document.getElementById('profilUsername')) document.getElementById('profilUsername').textContent = u ? '@' + u : 'Utilisateur Mama Lipa';
-  if(document.getElementById('profilWallet')) document.getElementById('profilWallet').textContent = w ? w.slice(0,6) + '...' + w.slice(-4)  : 'Pas encore enregistrée';
-  if(document.getElementById('inputWallet')) document.getElementById('inputWallet').style.display = w ? 'none' : 'block';
-var btnW = document.querySelector('button[onclick*="sauvegarderWallet"]');
-if(btnW) btnW.style.display = w ? 'none' : 'block';
+  if(document.getElementById('profilWallet')) document.getElementById('profilWallet').textContent = court;
+  if(document.getElementById('inputWallet')) {
+    document.getElementById('inputWallet').style.display = 'block';
+    if(w) document.getElementById('inputWallet').value = w;
+  }
+  var btnW = document.querySelector('button[onclick*="sauvegarderWallet"]');
+  if(btnW) btnW.style.display = 'block';
 }
 function sauvegarderWallet(){
   var w = document.getElementById('inputWallet').value.trim();
   if(w.length > 10){
     localStorage.setItem('pi_wallet', w);
     afficherProfil();
-    alert('Wallet enregistré !');
+    alert('Wallet enregistré ! Comme sur ta photo : ' + w.slice(0,6) + '...' + w.slice(-4));
   } else {
     alert('Adresse trop courte');
   }
 }
- function logout(){
-  confirmLogout();
-}
+
  
 function showSection(id, btn){
  
