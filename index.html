@@ -406,8 +406,7 @@ function addHistory(type, montant, detail){
  localStorage.setItem('lia_history', JSON.stringify(h.slice(0,20)));
  renderHistory();
 }
-function renderHistory(){
- let h = JSON.parse(localStorage.getItem('lia_history') || '[]');
+ 
  function renderHistory(){
  let h = JSON.parse(localStorage.getItem('lia_history') || '[]');
  let list = document.getElementById('historyList');
