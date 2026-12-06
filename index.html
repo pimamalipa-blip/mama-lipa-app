@@ -394,7 +394,10 @@ function confirmLogout(){
   var b=document.getElementById('bottomNav'); if(b) b.style.display='none';
   var a=document.getElementById('accueilPage'); if(a) a.style.display='block';
   window.scrollTo(0,0);
-}  
+}
+ function logout(){
+  confirmLogout();
+}
 
  
 
