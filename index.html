@@ -399,23 +399,25 @@ function confirmLogout(){
  
 
 
+
 function addHistory(type, montant, detail){
-  let h = JSON.parse(localStorage.getItem('lia_history') || '[]');
-  h.unshift({date:new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}), type:type, montant:montant, detail:detail});
-  localStorage.setItem('lia_history', JSON.stringify(h));
-  renderHistory();
+ let h = JSON.parse(localStorage.getItem('lia_history') || '[]');
+ h.unshift({date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}), type:type, montant:montant, detail:detail});
+ localStorage.setItem('lia_history', JSON.stringify(h.slice(0,20)));
+ renderHistory();
 }
 function renderHistory(){
-  let h = JSON.parse(localStorage.getItem('lia_history') || '[]');
-  let list = document.getElementById('historyList');
-  if(!list) return;
-  document.getElementById('historyEmpty').style.display = h.length ? 'none' : 'block';
-  list.innerHTML = h.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;background:#F8F7FF;padding:8px 10px;border-radius:10px;font-size:12px;"><span><b>${x.type}</b> <span style="color:#888;">• ${x.detail}</span></span><span style="text-align:right;white-space:nowrap;"><b>${x.montant}</b><br><span style="color:#888;font-size:10px;">${x.date}</span></span></div>`).join('');
-}function closePopup(){
-  document.getElementById('popup').classList.remove('show');
-  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
-  document.querySelector('.bottom-nav button').classList.add('active');
-}
+ let h = JSON.parse(localStorage.getItem('lia_history') || '[]');
+ let list = document.getElementById('historyList');
+ if(!list) return;
+ document.getElementById('historyEmpty').style.display = h.length ? 'none':'block';
+ list.innerHTML = h.map(x => {
+   let d = (x.detail||'').replace('Réussi','Success').replace('Échoué','Failed').replace('En attente','Pending').replace('Réussie','Success');
+   let t = (x.type||'').replace('Achat','Purchase').replace('Paiement','Payment').replace('Recharge','Top-up').replace('Retrait','Withdrawal');
+   return `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0"><div><div style="font-weight:700">${t}</div><div style="font-size:12px;color:#888">${x.date} • ${d}</div></div><div style="font-weight:800;color:#00c853">${x.montant}</div></div>`;
+ }).join('');
+}  
+  
 </script>
 <script>
 if(navigator.userAgent.includes("PiBrowser")){
