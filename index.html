@@ -408,15 +408,29 @@ function addHistory(type, montant, detail){
 }
 function renderHistory(){
  let h = JSON.parse(localStorage.getItem('lia_history') || '[]');
+ function renderHistory(){
+ let h = JSON.parse(localStorage.getItem('lia_history') || '[]');
  let list = document.getElementById('historyList');
  if(!list) return;
  document.getElementById('historyEmpty').style.display = h.length ? 'none':'block';
+ let lang = window.currentLang || localStorage.getItem('lia_lang') || localStorage.getItem('lang') || 'fr';
+ let isFr = (lang === 'fr');
  list.innerHTML = h.map(x => {
-   let d = (x.detail||'').replace('Réussi','Success').replace('Échoué','Failed').replace('En attente','Pending').replace('Réussie','Success');
-   let t = (x.type||'').replace('Achat','Purchase').replace('Paiement','Payment').replace('Recharge','Top-up').replace('Retrait','Withdrawal');
-   return `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0"><div><div style="font-weight:700">${t}</div><div style="font-size:12px;color:#888">${x.date} • ${d}</div></div><div style="font-weight:800;color:#00c853">${x.montant}</div></div>`;
+   let d = (x.detail||'');
+   let t = (x.type||'');
+   let dateTxt = (x.date||'');
+   if(isFr){
+     d = d.replace('Success','Réussi').replace('Failed','Échoué').replace('Pending','En attente');
+     t = t.replace('Purchase','Achat').replace('Payment','Paiement').replace('Top-up','Recharge').replace('Withdrawal','Retrait');
+     dateTxt = dateTxt.replace('Dec','déc.').replace('Nov','nov.').replace('Oct','oct.').replace('Sep','sept.').replace('Aug','août').replace('Jul','juil.').replace('Jun','juin').replace('May','mai').replace('Apr','avr.').replace('Mar','mars').replace('Feb','févr.').replace('Jan','janv.');
+   } else {
+     d = d.replace('Réussi','Success').replace('Échoué','Failed').replace('En attente','Pending').replace('Réussie','Success');
+     t = t.replace('Achat','Purchase').replace('Paiement','Payment').replace('Recharge','Top-up').replace('Retrait','Withdrawal');
+     dateTxt = dateTxt.replace('déc.','Dec').replace('nov.','Nov').replace('oct.','Oct').replace('sept.','Sep').replace('août','Aug').replace('juil.','Jul').replace('juin','Jun').replace('mai','May').replace('avr.','Apr').replace('mars','Mar').replace('févr.','Feb').replace('janv.','Jan');
+   }
+   return `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0"><div><div style="font-weight:700">${t}</div><div style="font-size:12px;color:#888">${dateTxt} • ${d}</div></div><div style="font-weight:800;color:#00c853">${x.montant}</div></div>`;
  }).join('');
-}  
+} 
   
 </script>
 <script>
