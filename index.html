@@ -412,8 +412,8 @@ function addHistory(type, montant, detail){
  let list = document.getElementById('historyList');
  if(!list) return;
  document.getElementById('historyEmpty').style.display = h.length ? 'none':'block';
- let lang = window.currentLang || localStorage.getItem('lia_lang') || localStorage.getItem('lang') || 'fr';
- let isFr = (lang === 'fr');
+ let lang = localStorage.getItem('mama_lang') || window.currentLang || localStorage.getItem('lia_lang') || 'fr';
+let isFr = (String(lang).toLowerCase() === 'fr');
  list.innerHTML = h.map(x => {
    let d = (x.detail||'');
    let t = (x.type||'');
