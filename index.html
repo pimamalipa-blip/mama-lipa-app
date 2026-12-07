@@ -501,6 +501,13 @@ const isAbonne = typeof serviceChoisi !== 'undefined' && (serviceChoisi==="Canal
   if(isAbonne){document.getElementById('numero').placeholder = lang==='en' ? "Subscriber number" : "Numéro d'abonné";}
   else{document.getElementById('numero').placeholder = lang==='en' ? "Your number" : "Ton numéro";}
 }
+// Corrige le titre dynamique StarTimes / Canal+
+document.querySelectorAll('*').forEach(el=>{
+if(el.children.length===0){
+if(el.textContent.includes('Choose your bouquet') && lang==='fr') el.textContent = el.textContent.replace('Choose your bouquet','Choisis ton bouquet');
+if(el.textContent.includes('Choisis ton bouquet') && lang==='en') el.textContent = el.textContent.replace('Choisis ton bouquet','Choose your bouquet');
+}
+}); 
  if(lang==='fr'){
     document.querySelectorAll('[data-original]').forEach(el => {
       el.textContent = el.dataset.original;
