@@ -501,6 +501,7 @@ const isAbonne = typeof serviceChoisi !== 'undefined' && (serviceChoisi==="Canal
   if(isAbonne){document.getElementById('numero').placeholder = lang==='en' ? "Subscriber number" : "Numéro d'abonné";}
   else{document.getElementById('numero').placeholder = lang==='en' ? "Your number" : "Ton numéro";}
 }
+ if(lang==='fr'){
     document.querySelectorAll('[data-original]').forEach(el => {
       el.textContent = el.dataset.original;
     });
