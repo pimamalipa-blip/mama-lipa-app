@@ -497,7 +497,7 @@ function setLang(lang){
   localStorage.setItem('mama_lang', lang);
  if(document.getElementById('montant')) document.getElementById('montant').placeholder = lang==='en' ? 'Amount in Pi' : 'Montant en Pi';
 if(document.getElementById('numero')){
-  const isAbonne = serviceChoisi==="Canal+" || serviceChoisi==="StarTimes";
+const isAbonne = typeof serviceChoisi !== 'undefined' && (serviceChoisi==="Canal+" || serviceChoisi==="StarTimes");  
   if(isAbonne){document.getElementById('numero').placeholder = lang==='en' ? "Subscriber number" : "Numéro d'abonné";}
   else{document.getElementById('numero').placeholder = lang==='en' ? "Your number" : "Ton numéro";}
 }
