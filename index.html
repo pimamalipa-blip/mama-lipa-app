@@ -245,9 +245,10 @@ function choisir(btn,nom){
 serviceChoisi=nom; afficherForfaits(nom);
 document.querySelectorAll('.service button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
   document.getElementById('status').innerText="Service: "+nom;
-  const champ=document.getElementById('numero');
-  if(nom==="Canal+" || nom==="StarTimes"){champ.placeholder="Numéro d'abonné";}
-  else{champ.placeholder="Ton numéro";}
+const champ=document.getElementById('numero');
+const lang=localStorage.getItem('mama_lang')||'fr';
+if(nom==="Canal+" || nom==="StarTimes"){champ.placeholder= lang==='en' ? "Subscriber number" : "Numéro d'abonné";}
+else{champ.placeholder= lang==='en' ? "Your number" : "Ton numéro";}
 }
 const Pi=window.Pi;
 if(Pi){Pi.init({version:"2.0",sandbox:false});}
@@ -495,8 +496,11 @@ const translations = {
 function setLang(lang){
   localStorage.setItem('mama_lang', lang);
  if(document.getElementById('montant')) document.getElementById('montant').placeholder = lang==='en' ? 'Amount in Pi' : 'Montant en Pi';
-if(document.getElementById('numero')) document.getElementById('numero').placeholder = lang==='en' ? 'Your number' : 'Ton numéro';
-  if(lang === 'fr'){
+if(document.getElementById('numero')){
+  const isAbonne = serviceChoisi==="Canal+" || serviceChoisi==="StarTimes";
+  if(isAbonne){document.getElementById('numero').placeholder = lang==='en' ? "Subscriber number" : "Numéro d'abonné";}
+  else{document.getElementById('numero').placeholder = lang==='en' ? "Your number" : "Ton numéro";}
+}
     document.querySelectorAll('[data-original]').forEach(el => {
       el.textContent = el.dataset.original;
     });
