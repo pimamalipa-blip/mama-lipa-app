@@ -548,11 +548,13 @@ document.querySelectorAll('button, a').forEach(btn => {
   });
 });
 </script>
- <style>
-#historyList > div{ display:flex !important; flex-direction:row !important; justify-content:space-between !important; align-items:center !important; text-align:left !important; gap:10px !important; }
-#historyList > div > div{ text-align:left !important; }
-#historyList > div > div:first-child{ flex:1 !important; }
-#historyList > div b, #historyList > div strong{ text-align:left !important; }
+<style>
+#historyList{ gap:4px !important; }
+#historyList > div{ display:flex !important; flex-direction:row !important; justify-content:space-between !important; align-items:center !important; text-align:left !important; gap:8px !important; padding:6px 10px !important; margin:0 !important; }
+#historyList > div > div:first-child{ flex:1 !important; display:flex !important; flex-direction:row !important; align-items:center !important; gap:6px !important; white-space:nowrap !important; overflow:hidden !important; }
+#historyList > div > div:first-child br{ display:none !important; }
+#historyList > div > div:first-child small{ display:inline !important; font-size:11px !important; white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important; }
+#historyList > div > div:last-child{ white-space:nowrap !important; }
 </style>
 </body>
 </html>
