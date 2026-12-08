@@ -423,7 +423,7 @@ function addHistory(type, montant, detail){
  let list = document.getElementById('historyList');
  if(!list) return;
  document.getElementById('historyEmpty').style.display = h.length ? 'none':'block';
- let lang = localStorage.getItem('mama_lang') || window.currentLang || localStorage.getItem('lia_lang') || 'fr';
+let lang = localStorage.getItem('mama_lang')||localStorage.getItem('lia_lang')||localStorage.getItem('lang')||localStorage.getItem('language')||localStorage.getItem('mamaLipa_lang')||window.currentLang||document.documentElement.lang||'fr';
 let isFr = (String(lang).toLowerCase() === 'fr');
  list.innerHTML = h.map(x => {
    let d = (x.detail||'');
@@ -550,11 +550,9 @@ document.querySelectorAll('button, a').forEach(btn => {
 </script>
 <style>
 #historyList{ gap:4px !important; }
-#historyList > div{ display:flex !important; flex-direction:row !important; justify-content:space-between !important; align-items:center !important; text-align:left !important; gap:8px !important; padding:6px 10px !important; margin:0 !important; }
-#historyList > div > div:first-child{ flex:1 !important; display:flex !important; flex-direction:row !important; align-items:center !important; gap:6px !important; white-space:nowrap !important; overflow:hidden !important; }
-#historyList > div > div:first-child br{ display:none !important; }
-#historyList > div > div:first-child small{ display:inline !important; font-size:11px !important; white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important; }
-#historyList > div > div:last-child{ white-space:nowrap !important; }
+#historyList > div{ padding:8px 10px !important; margin:0 !important; }
+#historyList > div > div:first-child{ min-width:0 !important; }
+#historyList > div > div:first-child > div:last-child{ white-space:normal !important; word-break:break-word !important; }
 </style>
 </body>
 </html>
