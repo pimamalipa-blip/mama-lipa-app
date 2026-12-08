@@ -46,11 +46,13 @@ function connexionPi(){
     alert('Connexion Pi annulée ou échouée');
   });
 }
-  function entrerApp(){
-  document.getElementById('accueilPage').style.display='none';
-  document.getElementById('homePage').style.display='block';
- document.getElementById('bottomNav').style.display='flex';
-  window.scrollTo(0,0);
+function entrerApp(){
+document.getElementById('accueilPage').style.display='none';
+document.getElementById('homePage').style.display='block';
+document.getElementById('bottomNav').style.display='flex';
+var u = localStorage.getItem('pi_user');
+if(u){ document.getElementById('profilUsername').textContent='@'+u; }
+window.scrollTo(0,0);
 }
 </script>
 
