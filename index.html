@@ -252,7 +252,7 @@ if(nom==="Canal+" || nom==="StarTimes"){champ.placeholder= lang==='en' ? "Subscr
 else{champ.placeholder= lang==='en' ? "Your number" : "Ton numéro";}
 }
 const Pi=window.Pi;
-if(Pi){Pi.init({version:"2.0",sandbox:false});}
+if(Pi){Pi.init({version:"2.0",sandbox:true});}
 async function payer(){
 const montant=document.getElementById('montant').value;
 const numero=document.getElementById('numero').value;
