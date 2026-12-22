@@ -555,5 +555,21 @@ document.querySelectorAll('button, a').forEach(btn => {
 #historyList > div > div:first-child{ min-width:0 !important; }
 #historyList > div > div:first-child > div:last-child{ white-space:normal !important; word-break:break-word !important; }
 </style>
+<!-- TEST A2U Mama Lipa -->
+<div class="card">
+  <h3>Test A2U - 5 envois</h3>
+  <input id="testUid" placeholder="Colle UID Pi ici" style="width:90%;padding:10px;margin:5px">
+  <br>
+  <button onclick="testA2U()" style="padding:12px 20px;background:#6a1b9a;color:white;border:none;border-radius:10px">Envoyer 0.01 Test-Pi</button>
+  <p id="testResult"></p>
+</div>
+<script>
+async function testA2U(){
+  const uid = document.getElementById('testUid').value;
+  const r = await fetch('/api/a2u-test.js', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({uid: uid, amount: 0.01})});
+  const d = await r.json();
+  document.getElementById('testResult').innerText = JSON.stringify(d).slice(0,300);
+}
+</script>
 </body>
 </html>
