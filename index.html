@@ -560,7 +560,7 @@ document.querySelectorAll('button, a').forEach(btn => {
   <h3>Test A2U - 5 envois</h3>
   <input id="testUid" placeholder="Colle UID Pi ici" style="width:90%;padding:10px;margin:5px">
   <br>
-  <button onclick="testA2U()" style="padding:12px 20px;background:#6a1b9a;color:white;border:none;border-radius:10px">Envoyer 0.01 Test-Pi</button>
+  <button onclick="testA2U()" style="padding:12px 20px;background:#6a1b9a;color:white;border:none;border-radius:10px">Envoyer 0.01 Test-Pi</button><button onclick="fillMyUid()" style="padding:12px 20px;background:#ff8f00;color:white;border:none;border-radius:10px;margin-left:5px">Voir mon UID</button>
   <p id="testResult"></p>
 </div>
 <script>
@@ -570,6 +570,12 @@ async function testA2U(){
   const d = await r.json();
   document.getElementById('testResult').innerText = JSON.stringify(d).slice(0,300);
 }
-</script>
+async function fillMyUid(){
+  try{
+    const auth = await window.Pi.authenticate(['username'], ()=>{});
+    document.getElementById('testUid').value = auth.user.uid;
+    alert('Ton UID est rempli : ' + auth.user.uid);
+  }catch(e){ alert('Clique d’abord sur Login with Pi en haut'); }
+}</script>
 </body>
 </html>
