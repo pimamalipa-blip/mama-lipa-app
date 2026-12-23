@@ -71,6 +71,17 @@ app.get('/envoyer-5', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
+const PiNetwork = require('pi-backend').default || require('pi-backend');
+app.post('/api/a2u-test.js', async (req, res) => {
+  try {
+    const pi = new PiNetwork(process.env.PI_TESTNET_API_KEY, process.env.PI_TESTNET_WALLET_SEED);
+    const paymentId = await pi.createPayment({ amount: 0.01, memo: 'Mama Lipa test A2U', metadata: { test: true }, uid: req.body.uid });
+    const txid = await pi.submitPayment(paymentId);
+    await pi.completePayment(paymentId, txid);
+    res.json({ ok: true, paymentId: paymentId, txid: txid });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});app.listen(PORT, () => {
   console.log('Mama Lipa demarre sur le port ' + PORT);
 });
