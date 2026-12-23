@@ -566,13 +566,13 @@ document.querySelectorAll('button, a').forEach(btn => {
 <script>
 async function testA2U(){
   const uid = document.getElementById('testUid').value;
-  const r = await fetch('/api/a2u-test.js', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({uid: uid, amount: 0.01})});
+const r = await fetch('https://mama-lipa-app.onrender.com/api/a2u-test.js', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ uid: uid, amount: 0.01 }) });  
   const d = await r.json();
   document.getElementById('testResult').innerText = JSON.stringify(d).slice(0,300);
 }
 async function fillMyUid(){
   try{
-    const auth = await window.Pi.authenticate(['username'], ()=>{});
+ const auth = await window.Pi.authenticate(['username','wallet_address'], ()=>{});
     document.getElementById('testUid').value = auth.user.uid;
     alert('Ton UID est rempli : ' + auth.user.uid);
   }catch(e){ alert('Clique d’abord sur Login with Pi en haut'); }
