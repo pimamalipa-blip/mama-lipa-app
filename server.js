@@ -24,28 +24,43 @@ app.get('/envoyer-5', async (req, res) => {
     const destinations = [
       'GD6FTYSJNFPV47JEQ5YSLQYN3W3C3KKB3F5RB4TS33HQGIHT462NKRWE',
       'GB37Z6YVTB7QQX2UGSQ5OR2JA3FLMVP6URDV33KATXMUJQ2KP6C3M7SN',
-      'GCXDHCEDPNFTNNQ5KEAXKPFERIHZ7HR7NT75AZ2GGLNG7O6DZR4X5UGS',
+      'GCXDHCEDPNFTNNQ5KEAXKPFERIHZ7HR7NT75AZ2GGLNG706DZR4X5UGS',
       'GD6VUAMFDDXSR26KOLT4IOFSV47STDW4DUISFYZ5KQ4L7PI2MYEERJVQ',
       'GCIPWCFKUGO7UIOW5GQV6MCBHIH3M6CKMSNAH5CMI3V25PRF4S3BT4I6'
     ];
 
     let results = [];
     for (const dest of destinations) {
+      let exists = true;
+      try {
+        await server.loadAccount(dest);
+      } catch (e) {
+        exists = false;
+      }
+
       const account = await server.loadAccount(keypair.publicKey());
-      const tx = new StellarSdk.TransactionBuilder(account, {
-        fee:'100000',
+      const builder = new StellarSdk.TransactionBuilder(account, {
+        fee: '100000',
         networkPassphrase: 'Pi Testnet'
-      })
-      .addOperation(StellarSdk.Operation.payment({
-        destination: dest,
-        asset: StellarSdk.Asset.native(),
-        amount: '0.01'
-      }))
-      .setTimeout(60)
-      .build();
+      });
+
+      if (exists) {
+        builder.addOperation(StellarSdk.Operation.payment({
+          destination: dest,
+          asset: StellarSdk.Asset.native(),
+          amount: '0.01'
+        }));
+      } else {
+        builder.addOperation(StellarSdk.Operation.createAccount({
+          destination: dest,
+          startingBalance: '1'
+        }));
+      }
+
+      const tx = builder.setTimeout(60).build();
       tx.sign(keypair);
       const result = await server.submitTransaction(tx);
-      results.push(dest + ' OK ' + result.hash);
+      results.push(dest + (exists ? ' OK paiement ' : ' OK creation ') + result.hash);
     }
     res.send('5 envois reussis !<br><br>' + results.join('<br><br>'));
   } catch (e) {
