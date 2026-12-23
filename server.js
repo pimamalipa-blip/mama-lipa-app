@@ -33,7 +33,7 @@ app.get('/envoyer-5', async (req, res) => {
     for (const dest of destinations) {
       const account = await server.loadAccount(keypair.publicKey());
       const tx = new StellarSdk.TransactionBuilder(account, {
-        fee: StellarSdk.BASE_FEE,
+        fee:'100000',
         networkPassphrase: 'Pi Testnet'
       })
       .addOperation(StellarSdk.Operation.payment({
