@@ -31,6 +31,6 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ ok: true, paymentId, txid });
   } catch (e) {
-    return res.status(500).json({ ok: false, error: String(e && e.message || e), detail: (e && e.response && e.response.data) || null });
+    return res.status(500).json({ ok: false, error: String(e && e.message || e) + " | " + JSON.stringify((e && e.response && e.response.data) || {}) });
   }
 }
