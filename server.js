@@ -30,7 +30,9 @@ app.get('/envoyer-5', async (req, res) => {
     ];
 
     let results = [];
-    for (const dest of destinations) {
+    for (let dest of destinations) {
+    
+  dest = dest.replace(/0/g, 'O').replace(/1/g, 'I');
       let exists = true;
       try {
         await server.loadAccount(dest);
