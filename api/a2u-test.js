@@ -1,9 +1,10 @@
 export default async function handler(req, res) {
   const { uid, amount } = req.body;
+  const API_KEY = process.env.PI_TESTNET_API_KEY;
   const r = await fetch('https://api.minepi.com/v2/payments', {
     method: 'POST',
     headers: {
-      'Authorization': `Key ${process.env.PI_API_KEY}`,
+      Authorization: `Key ${API_KEY}`,
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
