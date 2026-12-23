@@ -1,19 +1,36 @@
+import PiNetwork from "pi-backend";
+
 export default async function handler(req, res) {
-  const { uid, amount } = req.body;
-  const API_KEY = process.env.PI_TESTNET_API_KEY;
-  const r = await fetch('https://api.minepi.com/v2/payments', {
-    method: 'POST',
-    headers: {
-      Authorization: `Key ${API_KEY}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      amount: amount || 0.01,
-      memo: 'Mama Lipa - Test remboursement',
-      metadata: { type: 'a2u_test' },
+  try {
+    const { uid } = req.body || {};
+    if (!uid) return res.status(400).json({ ok: false, error: "UID manquant" });
+
+    const pi = new PiNetwork(
+      process.env.PI_API_KEY || process.env.PI_TESTNET_API_KEY,
+      process.env.PI_WALLET_PRIVATE_SEED
+    );
+
+    const incomplete = await pi.getIncompleteServerPayments();
+    for (const p of incomplete) {
+      if (p.transaction && p.transaction.txid) {
+        await pi.completePayment(p.identifier, p.transaction.txid);
+      } else {
+        await pi.cancelPayment(p.identifier);
+      }
+    }
+
+    const paymentId = await pi.createPayment({
+      amount: 0.01,
+      memo: "Mama Lipa - Test remboursement",
+      metadata: { type: "a2u_test" },
       uid: uid
-    })
-  });
-  const data = await r.json();
-  res.status(200).json(data);
+    });
+
+    const txid = await pi.submitPayment(paymentId);
+    await pi.completePayment(paymentId, txid);
+
+    return res.status(200).json({ ok: true, paymentId, txid });
+  } catch (e) {
+    return res.status(500).json({ ok: false, error: String(e && e.message || e) });
+  }
 }
