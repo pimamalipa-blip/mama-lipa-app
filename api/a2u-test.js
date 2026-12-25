@@ -10,7 +10,8 @@ export default async function handler(req, res) {
       process.env.PI_WALLET_PRIVATE_SEED
     );
 
-    const incomplete = await pi.getIncompleteServerPayments();
+    const incompleteRes = await pi.getIncompleteServerPayments();
+const incomplete = Array.isArray(incompleteRes) ? incompleteRes : (incompleteRes.incomplete_server_payments || []);
     for (const p of incomplete) {
       if (p.transaction && p.transaction.txid) {
         await pi.completePayment(p.identifier, p.transaction.txid);
