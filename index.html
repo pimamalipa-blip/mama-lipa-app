@@ -566,7 +566,7 @@ document.querySelectorAll('button, a').forEach(btn => {
 <script>
 async function testA2U(){
   const uid = document.getElementById('testUid').value;
-const r = await fetch('https://mama-lipa-app.onrender.com/api/a2u-test.js', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ uid: uid, amount: 0.01 }) });  
+const r = await fetch('/api/a2u-test', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ uid: uid, amount: 0.01 }) });  
   const d = await r.json();
   document.getElementById('testResult').innerText = JSON.stringify(d).slice(0,300);
 }
