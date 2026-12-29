@@ -259,18 +259,18 @@ const numero=document.getElementById('numero').value;
 const status=document.getElementById('status');
 if(!Pi){status.innerText="Ouvre cette page dans Pi Browser, pas Chrome.";alert("Ouvre dans Pi Browser pour payer avec Pi");return;}
 if(!montant||montant<=0){status.innerText="Mets un montant valide";return;}
-status.innerText="Connexion à Pi... patiente...";
+status.innerText=localStorage.getItem('mama_lang')==='en'?'Connecting to Pi... please wait...':'Connexion à Pi... patiente...';
 try{
 const auth=await Pi.authenticate(['username','payments'],function(p){});
-status.innerText="Mbote "+auth.user.username+"! Ouverture du Wallet...";
+status.innerText="Mbote "+auth.user.username+(localStorage.getItem('mama_lang')==='en'?'! Opening wallet...':'! Ouverture du Wallet...');
 await Pi.createPayment({amount:parseFloat(montant),memo:"Mama Lipa - "+serviceChoisi+" - "+numero,metadata:{service:serviceChoisi,numero:numero}},{
-onReadyForServerApproval: async function(paymentId){ status.innerText="En attente... ID: "+paymentId; await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({paymentId: paymentId})}); },
+onReadyForServerApproval: async function(paymentId){ status.innerText=(localStorage.getItem('mama_lang')==='en'?'Waiting... ID: ':'En attente... ID: ') +paymentId; await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({paymentId: paymentId})}); },
 onReadyForServerCompletion: async function(paymentId,txid){
- addHistory(serviceChoisi || 'Paiement', '-' + montant + ' π', numero + ' • Réussi');await fetch('/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({paymentId: paymentId, txid: txid})});  status.innerHTML="Paiement réussi! Merci! Tx: "+txid+"<br><br><div style='text-align:center; padding:15px; background:#F3E8FF; border-radius:15px; border:1px solid #A855F7;'><p style='font-size:20px;'>🎉 Merci !</p><p>Ton forfait est activé.</p><p style='color:#7C3AED;'><b>Mama Lipa te remercie. 💜</b></p></div>"; alert("Paiement Mama Lipa réussi!"); },
-onCancel:function(paymentId){status.innerText="Paiement annulé";},
-onError:function(error,payment){status.innerText="Erreur: "+error;alert("Erreur: "+JSON.stringify(error));}
+ addHistory(serviceChoisi || 'Paiement', '-' + montant + ' π', numero + ' • Réussi');await fetch('/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({paymentId: paymentId, txid: txid})});  status.innerHTML=(localStorage.getItem('mama_lang')==='en'?'Payment successful! Thank you! Tx: ':'Paiement réussi! Merci! Tx: ')+txid+"<br><br><div style='text-align:center; padding:15px; background:#F3E8FF; border-radius:15px; border:1px solid #A855F7;'><p style='font-size:20px;'>🎉 "+(localStorage.getItem('mama_lang')==='en'?'Thank you!':'Merci !')+"</p><p>"+(localStorage.getItem('mama_lang')==='en'?'Your package is activated.':'Ton forfait est activé.')+"</p><p style='color:#7C3AED;'><b><b>"+(localStorage.getItem('mama_lang')==='en'?'Mama Lipa thanks you. 💜':'Mama Lipa te remercie. 💜')+"</b></p></div>"; alert(localStorage.getItem('mama_lang')==='en'?'Mama Lipa payment successful!':'Paiement Mama Lipa réussi!'); },
+onCancel:function(paymentId){status.innerText=localStorage.getItem('mama_lang')==='en'?'Payment cancelled':'Paiement annulé';},
+onError:function(error,payment){status.innerText=(localStorage.getItem('mama_lang')==='en'?'Error: ':'Erreur: ')+error;alert((localStorage.getItem('mama_lang')==='en'?'Error: ':'Erreur: ')+JSON.stringify(error));}
 });
-}catch(e){status.innerText="Erreur: "+e.message;alert("Erreur Pi: "+e.message);}
+}catch(e){status.innerText=(localStorage.getItem('mama_lang')==='en'?'Error: ':'Erreur: ')+e.message;alert((localStorage.getItem('mama_lang')==='en'?'Pi error: ':'Erreur Pi: ')+e.message);}
 }
 </script>
 <style>
