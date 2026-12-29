@@ -171,6 +171,7 @@ document.getElementById('montant').value = montantPi.toFixed(2);
 }
 
 function afficherForfaits(nom){
+sessionStorage.setItem('mama_service',nom); 
 let isEn = localStorage.getItem('mama_lang') === 'en';
 let T = isEn ? 'Choose your plan' : 'Choisis ton forfait';
 let J = isEn ? 'days' : 'jours';
@@ -548,6 +549,8 @@ document.querySelectorAll('button, a').forEach(btn => {
     }, 100);
   });
 });
+ let savedService = sessionStorage.getItem('mama_service');
+if(savedService) afficherForfaits(savedService);
 let savedLang = localStorage.getItem('mama_lang');
 if(savedLang && savedLang !== 'fr') setLang(savedLang);
 </script>
