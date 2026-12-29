@@ -257,8 +257,8 @@ async function payer(){
 const montant=document.getElementById('montant').value;
 const numero=document.getElementById('numero').value;
 const status=document.getElementById('status');
-if(!Pi){status.innerText="Ouvre cette page dans Pi Browser, pas Chrome.";alert("Ouvre dans Pi Browser pour payer avec Pi");return;}
-if(!montant||montant<=0){status.innerText="Mets un montant valide";return;}
+if(!Pi){status.innerText=localStorage.getItem('mama_lang')==='en'?'Open this page in Pi Browser, not Chrome.':'Ouvre cette page dans Pi Browser, pas Chrome.';alert(localStorage.getItem('mama_lang')==='en'?'Open in Pi Browser to pay with Pi':'Ouvre dans Pi Browser pour payer avec Pi');return;}
+if(!montant||montant<=0){status.innerText=localStorage.getItem('mama_lang')==='en'?'Enter a valid amount':'Mets un montant valide';return;}
 status.innerText=localStorage.getItem('mama_lang')==='en'?'Connecting to Pi... please wait...':'Connexion à Pi... patiente...';
 try{
 const auth=await Pi.authenticate(['username','payments'],function(p){});
