@@ -126,7 +126,7 @@ const TAUX = 0.2;
 function choisirForfait(prixDollar, label){
 let montantPi = (prixDollar * TAUX).toFixed(2);
 document.getElementById('montant').value = montantPi;
-document.getElementById('status').innerText = "Forfait choisi : " + label + " = " + montantPi + " Pi";
+document.getElementById('status').innerText = (localStorage.getItem('mama_lang') === 'en' ? "Selected plan: " : "Forfait choisi : ") + label + " = " + montantPi + " Pi";
 }
 
 function ouvrirLia(){
@@ -548,6 +548,8 @@ document.querySelectorAll('button, a').forEach(btn => {
     }, 100);
   });
 });
+let savedLang = localStorage.getItem('mama_lang');
+if(savedLang && savedLang !== 'fr') setLang(savedLang);
 </script>
 <style>
 #historyList{ gap:4px !important; }
