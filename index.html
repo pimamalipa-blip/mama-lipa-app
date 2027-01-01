@@ -121,10 +121,10 @@ let serviceChoisi = "";
 
 // TAUX A CHANGER PLUS TARD : 1$ = 0,2 Pi
 // Quand la CoreTeam publie la vraie valeur, tu changes juste ce chiffre
-const TAUX = 0.2;
+const TAUX = 1 / 314159;
 
 function choisirForfait(prixDollar, label){
-let montantPi = (prixDollar * TAUX).toFixed(2);
+let montantPi = (prixDollar * TAUX).toFixed(8);
 document.getElementById('montant').value = montantPi;
 document.getElementById('status').innerText = (localStorage.getItem('mama_lang') === 'en' ? "Selected plan: " : "Forfait choisi : ") + label + " = " + montantPi + " Pi";
 }
